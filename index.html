@@ -1348,8 +1348,179 @@ summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; al
 .arena-banner h2, .arena-banner p { color: #ffffff; margin: 0; }
 .arena-banner .btn-primary { background: #ffffff; color: #134a39; }
 
+/* ================= AUFKLAPPBARER KLAUSUR-AUFBAU & CLEAN DROPDOWN ================= */
+.nav-dropdown {
+  position: relative;
+}
+.nav-drop-btn {
+  padding: 8px 11px;
+  min-height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.nav-drop-btn:hover, .nav-drop-btn[aria-expanded="true"] {
+  background: var(--surface-alt);
+  color: var(--accent);
+}
+.nav-drop-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 230px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: var(--shadow-hover);
+  z-index: 1200;
+  flex-direction: column;
+  gap: 2px;
+  animation: pageEnter 0.22s var(--ease-out);
+}
+.nav-drop-menu.open { display: flex; }
+.nav-drop-menu a {
+  padding: 9px 12px;
+  min-height: 42px;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 0.9rem;
+}
+.nav-drop-menu a::after { display: none; }
+
+@media (max-width: 1180px) {
+  .nav-drop-btn { display: none; }
+  .nav-drop-menu {
+    display: flex;
+    position: static;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    background: transparent;
+    animation: none;
+  }
+}
+
+/* Interaktive Aufklapp-Karten für den Klausur-Aufbau */
+.aufbau-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 22px;
+}
+
+.aufbau-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.22s var(--ease-out);
+}
+.aufbau-item:hover {
+  border-color: var(--accent-2);
+  transform: translateY(-2px);
+}
+.aufbau-item.is-open {
+  border-color: var(--accent-2);
+  box-shadow: var(--shadow-hover);
+}
+
+.aufbau-trigger {
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 18px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.aufbau-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-spring);
+}
+.aufbau-item.is-open .aufbau-num {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.aufbau-head-title { font-weight: 700; font-size: 1.02rem; display: block; }
+.aufbau-head-meta { font-size: 0.84rem; color: var(--text-muted); display: block; margin-top: 2px; }
+
+.aufbau-chevron {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.34s var(--ease-spring), background-color 0.2s ease;
+}
+.aufbau-item.is-open .aufbau-chevron {
+  transform: rotate(180deg);
+  background: var(--accent-soft);
+}
+
+/* Sanfte CSS-Grid-Aufklapp-Animation nach unten */
+.aufbau-body-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s var(--ease-out);
+}
+.aufbau-item.is-open .aufbau-body-wrap {
+  grid-template-rows: 1fr;
+}
+.aufbau-body-inner {
+  overflow: hidden;
+}
+.aufbau-body {
+  padding: 4px 18px 18px 74px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-alt) 55%, var(--surface-solid));
+}
+@media (max-width: 640px) {
+  .aufbau-body { padding: 10px 16px 16px; }
+}
+.aufbau-example {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface-solid);
+  border-left: 4px solid var(--accent-2);
+  font-size: 0.92rem;
+  margin: 10px 0;
+}
+
 :root[data-motion="off"] #fx-canvas { display: none; }
-@media print { #fx-canvas, .hero-wave, .level-banner, .confetti-piece { display: none !important; } }
+@media print { #fx-canvas, .hero-wave, .level-banner, .confetti-piece { display: none !important; } .aufbau-body-wrap { grid-template-rows: 1fr !important; } }
 
 .trick-card {
   border-left: 5px solid var(--accent-2);
@@ -1467,19 +1638,24 @@ summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; al
       <a class="brand" href="#/start">Redeskript-Trainer WG252</a>
       <nav class="nav-links" id="nav-links" aria-label="Hauptnavigation">
         <a href="#/start">Start</a>
-        <a href="#/quiz">Quiz-Arena</a>
-        <a href="#/ablauf">Ablauf</a>
+        <a href="#/ablauf">Aufbau</a>
         <a href="#/sets">Übungssets</a>
-        <a href="#/kernaussagen">Kernaussagen</a>
-        <a href="#/relevanz">Relevanz</a>
-        <a href="#/baukasten">Baukasten</a>
-        <a href="#/rhetorik">Einstieg/Schluss</a>
-        <a href="#/diagramme">Diagramme</a>
-        <a href="#/redewiedergabe">Redewiedergabe</a>
+        <a href="#/quiz">Quiz-Arena</a>
         <a href="#/simulation">Simulation</a>
         <a href="#/bewertung">Bewertung</a>
-        <a href="#/meinthema">Mein Thema</a>
-        <a href="#/einstellungen">Einstellungen</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-drop-btn" id="nav-drop-btn" aria-expanded="false" aria-controls="nav-drop-menu">Alle Trainer &#9662;</button>
+          <div class="nav-drop-menu" id="nav-drop-menu">
+            <a href="#/kernaussagen">Kernaussagen (1.1)</a>
+            <a href="#/relevanz">Relevanz-Quiz (1.2/1.3)</a>
+            <a href="#/baukasten">Rede-Baukasten (A2)</a>
+            <a href="#/rhetorik">Einstiege &amp; Schlüsse</a>
+            <a href="#/diagramme">Diagramme auswerten</a>
+            <a href="#/redewiedergabe">Redewiedergabe (Konjunktiv)</a>
+            <a href="#/meinthema">Mein Thema</a>
+            <a href="#/einstellungen">Einstellungen</a>
+          </div>
+        </div>
       </nav>
       <div class="topbar-actions">
         <span id="xp-pill" class="xp-pill" aria-live="polite">Lv.1 · 0 XP</span>
@@ -4918,6 +5094,152 @@ const CLOZE_QUIZ = [
     "tip": "Konzessiver Konnektor für eine elegante Entkräftung (2.5)."
   }
 ];
+const KLAUSUR_AUFBAU = [
+  {
+    "step": 1,
+    "phase": "Vorbereitung",
+    "title": "Aufgabe & Situationsbeschreibung lesen",
+    "meta": "ca. 10 Min. · Basis für 2.3 & 2.4 (7 P.)",
+    "summary": "Kläre zuerst genau, wer du bist, vor wem du sprichst und welches Ziel deine Rede hat.",
+    "how": [
+      "Markiere in der Situationsbeschreibung die 4 Pflicht-Infos: Rolle, Publikum, Ort und Redeanlass.",
+      "Prüfe genau, was die Schreibfrage verlangt – so verfehlst du das Thema nicht.",
+      "Überlege dir schon grob, welche Position du am Ende vertreten möchtest."
+    ],
+    "example": "Beispiel-Check: Rolle = Schülervertretung · Publikum = Mitschüler, Lehrkräfte, Eltern · Ort = Aula · Anlass = Thementag.",
+    "points": "Kriterium 2.3 (3 P.) + Kriterium 2.4 (4 P.)",
+    "actionLabel": "Im Rede-Baukasten üben",
+    "actionHref": "#/baukasten"
+  },
+  {
+    "step": 2,
+    "phase": "Vorbereitung",
+    "title": "Materialien lesen, markieren & Diagramm auswerten",
+    "meta": "ca. 35 Min. · Grundlage für beide Aufgaben",
+    "summary": "Gehe ein Material nach dem anderen durch – nicht alles gleichzeitig!",
+    "how": [
+      "Notiere dir bei jedem Material kurz: Wer schreibt? Welche Position (Pro, Contra oder abwägend)?",
+      "Markiere die wichtigste Hauptaussage und 1–2 starke Zahlen oder Belege.",
+      "Werte das Diagramm in 2 Schritten aus: erst Überblick (Art, Thema, Jahr, Quelle), dann Kernaussage."
+    ],
+    "example": "Formulierungshilfe Diagramm: „Das Balkendiagramm (M3) gibt Auskunft über … Auffällig ist, dass …“",
+    "points": "Grundlage für 1.1 (15 P.) und 2.2 (8 P.)",
+    "actionLabel": "Diagramme üben (8 Grafiken)",
+    "actionHref": "#/diagramme"
+  },
+  {
+    "step": 3,
+    "phase": "Aufgabe 1",
+    "title": "Kernaussagen & Relevanz knapp aufschreiben",
+    "meta": "ca. 30 Min. · 23 Punkte (1.1, 1.2, 1.3)",
+    "summary": "Sachlich, kurz und ohne eigene Meinung: Jedes Material in 2–4 Sätzen erfassen und bewerten.",
+    "how": [
+      "Nenne zu jedem Material die bibliographischen Angaben (Autor, Titel, Textsorte, Medium, Datum).",
+      "Gib die Kernaussage in eigenen Worten und im Konjunktiv I (bzw. Konjunktiv II als Ersatzform) wieder.",
+      "Beurteile Verwendbarkeit (wofür in der Rede?) und Relevanz (Informationsgehalt, Aktualität, Position)."
+    ],
+    "example": "„In dem Kommentar ‚…‘ von … (Medium, Datum) vertritt der Autor die Auffassung, dass … sei. Das Material ist hoch aktuell und eignet sich als Gegenposition für meine Rede.“",
+    "points": "1.1 Kernaussagen (15 P.) · 1.2 Verwendbarkeit (4 P.) · 1.3 Relevanz (4 P.)",
+    "actionLabel": "Kernaussagen & Konjunktiv trainieren",
+    "actionHref": "#/kernaussagen"
+  },
+  {
+    "step": 4,
+    "phase": "Aufgabe 2 – Einleitung",
+    "title": "Anrede, Einstieg & Redeanlass",
+    "meta": "ca. 15 Min. · 2.1 & 2.4",
+    "summary": "Hol dein Publikum direkt ab – der erste Eindruck entscheidet, ob man dir zuhört.",
+    "how": [
+      "Starte mit einer passenden, höflichen Anrede an alle Gruppen aus der Situationsbeschreibung.",
+      "Wähle eine der 12 Einstiegsarten (z. B. rhetorische Frage, persönliches Erlebnis, Kontra-Einstellung).",
+      "Nenne kurz den aktuellen Anlass und warum das Thema gerade heute hier wichtig ist."
+    ],
+    "example": "„Liebe Mitschülerinnen und Mitschüler, sehr geehrte Lehrkräfte, würden Sie in ein Flugzeug steigen, dessen Pilot noch nie selbst gesteuert hat? Genau über diese Frage sprechen wir heute auf unserem Thementag …“",
+    "points": "Teil von 2.1 Redeskript gestalten (10 P.) & 2.4 Situativer Kontext (4 P.)",
+    "actionLabel": "12 Einstiegsarten (3D-Karten)",
+    "actionHref": "#/rhetorik"
+  },
+  {
+    "step": 5,
+    "phase": "Aufgabe 2 – Position",
+    "title": "Klare Leitthese formulieren (Roter Faden)",
+    "meta": "1 starker Satz · 2.3 (3 P.) & 2.1",
+    "summary": "Bringe deine eigene Position in einem einzigen, einprägsamen Satz auf den Punkt.",
+    "how": [
+      "Keine schwammigen Sätze wie ‚Es gibt Vor- und Nachteile‘ – beziehe klar Stellung!",
+      "Formuliere deine Leitthese so, dass du im Hauptteil und am Schluss wieder an sie anknüpfen kannst.",
+      "Sie dient als dein Leitmotiv für die gesamte Rede."
+    ],
+    "example": "„Meine Leitthese ist klar: Künstliche Intelligenz gehört als Werkzeug in unsere Schule, darf aber eigenes Denken und menschliche Verantwortung niemals ersetzen.“",
+    "points": "2.3 Problemstellung & Leitthese (3 P.) + Kern von 2.1 (10 P.)",
+    "actionLabel": "Leitthese im Baukasten bauen",
+    "actionHref": "#/baukasten"
+  },
+  {
+    "step": 6,
+    "phase": "Aufgabe 2 – Hauptteil",
+    "title": "3 Argumente, Materialbezüge & eigene Erfahrung",
+    "meta": "ca. 45 Min. · 2.2 (8 P.) & 2.6 (12 P.)",
+    "summary": "Das Herzstück deiner Rede: Belege deine Position mit den Materialien UND deinem eigenen Alltag.",
+    "how": [
+      "Baue 3 klare Argumente in eigenen Absätzen auf und belege sie sauber mit (M1), (M2) usw.",
+      "Verknüpfe mindestens zwei Materialien direkt miteinander (z. B. Text + Diagramm vergleichen!).",
+      "Baue mindestens eine glaubwürdige eigene Erfahrung (Schule, Praktikum, Alltag) und konkrete Folgen ein."
+    ],
+    "example": "„Vergleicht man die Studie in M2 mit dem Diagramm in M3, fällt ein deutlicher Widerspruch auf … Auch in meinem eigenen Praktikum habe ich erlebt, dass …“",
+    "points": "2.2 Bezüge zu/zwischen Materialien (8 P.) + 2.6 Standpunkt & Erfahrung (12 P.) = 20 Punkte!",
+    "actionLabel": "In einem Übungsset testen",
+    "actionHref": "#/sets"
+  },
+  {
+    "step": 7,
+    "phase": "Aufgabe 2 – Kritische Prüfung",
+    "title": "Gegenargument aufgreifen & entkräften",
+    "meta": "ca. 15 Min. · 2.5 (10 Punkte!)",
+    "summary": "Wer die Gegenseite fair ernst nimmt und sachlich widerlegt, überzeugt am meisten.",
+    "how": [
+      "Nimm das stärkste Gegenargument aus den Materialien auf und stelle es kurz im Konjunktiv dar.",
+      "Prüfe es kritisch: Welche Interessen verfolgt der Autor? Welche Daten sprechen dagegen?",
+      "Entkräfte das Argument oder zeige, warum deine Lösung besser trägt."
+    ],
+    "example": "„Kritiker wie … (M4) wenden zwar ein, dass … sei. Dieser Einwand ist nachvollziehbar, greift aber zu kurz, denn die Zahlen aus M2 zeigen deutlich, dass …“",
+    "points": "2.5 Kritische Auseinandersetzung mit Materialien (10 P., AF III)",
+    "actionLabel": "Relevanz & Gegenposition üben",
+    "actionHref": "#/relevanz"
+  },
+  {
+    "step": 8,
+    "phase": "Aufgabe 2 – Schluss",
+    "title": "Ausblick, Appell & Schlussformel",
+    "meta": "ca. 10 Min. · 2.1 (10 P.)",
+    "summary": "Der letzte Satz bleibt im Kopf – runde deine Rede stark und handlungsorientiert ab.",
+    "how": [
+      "Wähle eine der 10 Schlussformen (z. B. Bogen zum Anfang, Zusammenfassung, Aufruf oder Ausblick).",
+      "Formuliere einen konkreten Appell an dein Publikum (Was sollen wir jetzt tun?).",
+      "Beende die Rede mit einer klaren Schlussformel („Vielen Dank für Ihre Aufmerksamkeit!“)."
+    ],
+    "example": "„Prüfen wir beim nächsten Einkauf nicht nur das Preisschild, sondern auch die Herkunft – und unterstützen wir unsere Schulinitiative! Vielen Dank für Ihre Aufmerksamkeit.“",
+    "points": "Teil von 2.1 Redeskript gestalten (10 P.) & Darstellung 3.3 (8 P.)",
+    "actionLabel": "10 Schlussformen ansehen",
+    "actionHref": "#/rhetorik"
+  },
+  {
+    "step": 9,
+    "phase": "Abschluss",
+    "title": "Korrekturlesen & Fehlerquote sichern",
+    "meta": "15 Min. · Darstellung 30 P. & keine Abwertung!",
+    "summary": "Die letzten 15 Minuten retten dir oft 1–2 ganze Notenpunkte!",
+    "how": [
+      "Prüfe gezielt Rechtschreibung (R), Kommas (Z), Grammatik (Gr), Satzbau (Sb) und vergessene Wörter.",
+      "Kontrolliere, ob alle indirekten Reden im Konjunktiv I/II stehen und alle Materialverweise in Klammern sind.",
+      "Merke: Ab 2,5 % Fehlerquote wird 1 Notenpunkt abgezogen, ab 5,0 % sogar 2 Notenpunkte!"
+    ],
+    "example": "Rechenbeispiel: Bei 600 Wörtern sind 15 Fehler genau 2,50 % (−1 Notenpunkt). 3–4 gefundene Fehler retten deine Note!",
+    "points": "Darstellungsleistung gesamt: 30 Punkte + Schutz vor Notenabzug",
+    "actionLabel": "Noten- & Fehlerrechner öffnen",
+    "actionHref": "#/bewertung"
+  }
+];
 
 // Teil 1 der Anwendungslogik: Speicherverwaltung (mit try/catch), Hilfsfunktionen, SVG-Diagramm-Generator, Modal, Routing und Module 1–6
 
@@ -5438,6 +5760,42 @@ function getSetProgress(setId) {
   return { a1Done: a1Filled >= 3, a2Done: a2Words >= 120 };
 }
 
+function renderAufbauAccordion(openFirst) {
+  let h = '<div class="aufbau-list" role="region" aria-label="Aufbau der Klausur">';
+  KLAUSUR_AUFBAU.forEach(function (st, idx) {
+    const isOpen = openFirst && idx === 0;
+    h += '<div class="aufbau-item' + (isOpen ? " is-open" : "") + '" data-aufbau-item>';
+    h += '<button type="button" class="aufbau-trigger" aria-expanded="' + (isOpen ? "true" : "false") + '">';
+    h += '<span class="aufbau-num">' + st.step + '</span>';
+    h += '<span><span class="aufbau-head-title">' + esc(st.phase) + ': ' + esc(st.title) + '</span><span class="aufbau-head-meta">' + esc(st.meta) + '</span></span>';
+    h += '<span class="aufbau-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    h += '</button>';
+    h += '<div class="aufbau-body-wrap"><div class="aufbau-body-inner"><div class="aufbau-body">';
+    h += '<p style="margin-top:8px;"><strong>Kurz erklärt:</strong> ' + esc(st.summary) + '</p>';
+    h += '<ul style="margin:6px 0 10px;">';
+    st.how.forEach(function (pt) { h += '<li>' + esc(pt) + '</li>'; });
+    h += '</ul>';
+    h += '<div class="aufbau-example">' + esc(st.example) + '</div>';
+    h += '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;">';
+    h += '<span class="small muted"><strong>Punkte:</strong> ' + esc(st.points) + '</span>';
+    h += '<a class="btn btn-sm btn-primary" href="' + st.actionHref + '">' + esc(st.actionLabel) + '</a>';
+    h += '</div></div></div></div></div>';
+  });
+  h += '</div>';
+  return h;
+}
+
+function bindAufbauAccordion() {
+  document.querySelectorAll("[data-aufbau-item] .aufbau-trigger").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const item = btn.closest("[data-aufbau-item]");
+      const wasOpen = item.classList.contains("is-open");
+      item.classList.toggle("is-open", !wasOpen);
+      btn.setAttribute("aria-expanded", !wasOpen ? "true" : "false");
+    });
+  });
+}
+
 // ==================== MODUL 1: STARTSEITE / DASHBOARD ====================
 function renderDashboard() {
   let setsA1 = 0, setsA2 = 0;
@@ -5465,19 +5823,19 @@ function renderDashboard() {
   const dailyPct = Math.min(100, Math.round((dailyXp / 50) * 100));
 
   let html = '';
+  // 1. Kompakter, aufgeräumter Hero
   html += '<div class="hero-card"><div class="hero-orb" aria-hidden="true"></div><div class="hero-orb-2" aria-hidden="true"></div>';
   html += '<svg class="hero-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,60 480,0 720,30 C960,60 1080,10 1200,28 L1200,60 L0,60 Z" fill="#ffffff"/></svg>';
   html += '<div class="hero-grid"><div>';
   html += '<div class="hero-rotator"><span id="hero-typed">Sicher in Aufgabe 1 &amp; 2</span><span class="hero-cursor" aria-hidden="true"></span></div>';
   html += '<h1>Training: Materialgestütztes Schreiben – Redeskript</h1>';
-  html += '<p class="muted">Deutsch Grundkurs (WG252, Berufskolleg Bonn-Duisdorf) · Ökonomie &amp; soziale Verantwortung</p>';
+  html += '<p class="muted">Deutsch GK (WG252, Berufskolleg Bonn-Duisdorf) · Schritt für Schritt sicher zur Klausur</p>';
   html += '<div class="banner" id="countdown-box" aria-live="polite"><span class="live-dot" aria-hidden="true"></span>Countdown wird berechnet …</div>';
-  html += '<div class="daily-goal-box"><div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:5px;"><span>Tagesziel (50 XP für den Lern-Flow)</span><strong>' + dailyXp + ' / 50 XP (' + dailyPct + ' %)</strong></div><div class="progress-track"><div class="progress-fill" style="width:' + dailyPct + '%"></div></div></div>';
+  html += '<div class="daily-goal-box"><div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:5px;"><span>Tagesziel</span><strong>' + dailyXp + ' / 50 XP (' + dailyPct + ' %)</strong></div><div class="progress-track"><div class="progress-fill" style="width:' + dailyPct + '%"></div></div></div>';
   html += '<div class="btn-row" style="margin-top:14px;">';
   html += '<a class="btn btn-primary" href="#/quiz">Quiz-Arena starten</a>';
   html += '<a class="btn" href="#/simulation">Klausur simulieren</a>';
   html += '<a class="btn" href="#/sets">6 Übungssets</a>';
-  html += '<a class="btn" href="#/bewertung">Bewertungsrechner</a>';
   html += '</div></div>';
   html += '<div class="hero-ring-box" aria-label="Gesamtfortschritt ' + overallPct + ' Prozent">';
   html += '<svg class="ring-svg" viewBox="0 0 120 120"><circle class="ring-track" cx="60" cy="60" r="50"/><circle class="ring-progress" cx="60" cy="60" r="50" style="--ring-offset:' + ringOffset + '"/></svg>';
@@ -5485,33 +5843,22 @@ function renderDashboard() {
   html += '<span class="small" style="color:rgba(255,255,255,0.85);">' + esc(getLevelInfo((appState.gamification && appState.gamification.xp) || 0).title) + '</span>';
   html += '</div></div></div>';
 
-  // Quiz-Arena Highlight-Banner
-  html += '<div class="arena-banner">';
-  html += '<div><h2>Quiz-Arena: Spielerisch lernen statt Textwände</h2><p class="small">60-Sekunden-Blitzquiz, Richtig/Falsch-Karten, Rede-Sortierer &amp; Lückentext-Booster – mit XP &amp; Serien-Bonus.</p></div>';
-  html += '<a class="btn btn-primary" href="#/quiz">Jetzt spielen</a>';
-  html += '</div>';
+  // 2. Herzstück: Interaktiver, aufklappbarer Klausur-Aufbau direkt auf der Startseite
+  html += '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:6px;">';
+  html += '<h2 style="margin:0;">Aufbau der Klausur (zum Aufklappen anklicken)</h2>';
+  html += '<span class="small muted">Klicke auf jeden Schritt, um sofort zu sehen, wie es an dieser Stelle geht.</span></div>';
+  html += renderAufbauAccordion(true);
 
-  // Psychologischer Lerntrick + 25-Min.-Pomodoro
-  const trick = PSYCH_TRICKS[Math.floor(Date.now() / 60000) % PSYCH_TRICKS.length];
-  html += '<div class="card trick-card">';
-  html += '<div style="flex:1;min-width:240px;"><span class="material-badge">Lerntrick</span><strong>' + esc(trick.title) + '</strong><p class="small muted" style="margin:6px 0 0;">' + esc(trick.short) + ' <em>' + esc(trick.action) + '</em></p></div>';
-  html += '<div class="btn-row" style="margin:0;"><button type="button" class="btn btn-sm" id="btn-pomodoro">25-Min.-Fokus starten</button></div>';
-  html += '</div>';
-
-  // Animierte Schnellzugriff-Kacheln mit sauberen inline-SVG-Icons
-  const quickItems = [
-    { href: "#/kernaussagen", title: "Aufgabe 1 üben", sub: "15 Kernaussagen & Baukasten", svg: '<path d="M4 6h16M4 12h12M4 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
-    { href: "#/baukasten", title: "Rede bauen", sub: "7-Schritte-Assistent", svg: '<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
-    { href: "#/rhetorik", title: "Einstiege & Schlüsse", sub: "3D-Karten & 25 Übungssätze", svg: '<rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 10l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
-    { href: "#/diagramme", title: "Diagramme", sub: "8 animierte SVG-Grafiken", svg: '<path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
-    { href: "#/redewiedergabe", title: "Redewiedergabe", sub: "Konjunktiv I/II & 45 Aufgaben", svg: '<path d="M6 9h12M6 14h8M4 5h16v12H9l-5 3V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' },
-    { href: "#/relevanz", title: "Relevanz-Quiz", sub: "20 Fragen zu 1.2 & 1.3", svg: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
-    { href: "#/ablauf", title: "Klausur-Ablauf", sub: "180-Min.-Plan & Checkliste", svg: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
-    { href: "#/meinthema", title: "Mein Thema", sub: "KI & Lehrkräfte wiederholen", svg: '<path d="M5 4h14v16l-7-4-7 4V4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' }
+  // 3. Vier klare Hauptbereiche statt Überladung
+  const mainTiles = [
+    { href: "#/sets", title: "6 Übungssets", sub: "Echte Themen mit Textmarker & Musterreden", svg: '<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
+    { href: "#/quiz", title: "Quiz-Arena", sub: "Blitzquiz, Richtig/Falsch & Sortierer", svg: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
+    { href: "#/bewertung", title: "Noten- & Fehlerrechner", sub: "100-Punkte-NRW-Schema & Tipps", svg: '<path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
+    { href: "#/meinthema", title: "Mein Projektthema", sub: "KI & Lehrkräfte kurz wiederholen", svg: '<path d="M5 4h14v16l-7-4-7 4V4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' }
   ];
   html += '<div class="quick-grid">';
-  quickItems.forEach(function (qi, idx) {
-    html += '<a class="quick-tile spotlight-card stagger-' + ((idx % 6) + 1) + '" href="' + qi.href + '">';
+  mainTiles.forEach(function (qi, idx) {
+    html += '<a class="quick-tile spotlight-card stagger-' + (idx + 1) + '" href="' + qi.href + '">';
     html += '<span class="quick-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24">' + qi.svg + '</svg></span>';
     html += '<span class="quick-title">' + esc(qi.title) + '</span>';
     html += '<span class="quick-sub">' + esc(qi.sub) + '</span>';
@@ -5519,48 +5866,32 @@ function renderDashboard() {
   });
   html += '</div>';
 
+  // 4. Kompakt einklappbar: Fortschritt, Punkteschwerpunkte & Pomodoro-Lerntrick (keine Textwand!)
+  const trick = PSYCH_TRICKS[Math.floor(Date.now() / 60000) % PSYCH_TRICKS.length];
+  html += '<details><summary>Fortschritt, Punkteschwerpunkte &amp; 25-Min.-Fokus-Timer anzeigen</summary><div style="margin-top:12px;">';
+  html += '<div class="card trick-card" style="margin-bottom:14px;"><div style="flex:1;min-width:220px;"><span class="material-badge">Lerntrick</span><strong>' + esc(trick.title) + '</strong><p class="small muted" style="margin:4px 0 0;">' + esc(trick.short) + '</p></div><button type="button" class="btn btn-sm" id="btn-pomodoro">25-Min.-Fokus starten</button></div>';
   html += '<div class="grid-2">';
-  // Kasten: Das bringt die meisten Punkte
-  html += '<div class="card">';
-  html += '<h2>Das bringt die meisten Punkte</h2>';
-  html += '<p class="small muted">Diese vier Kriterien machen fast die Hälfte der gesamten Verstehensleistung aus (47 von 70 Punkten):</p>';
-  html += '<ul>';
-  html += '<li><strong>1.1 Kernaussagen wiedergeben (15 Punkte):</strong> Bibliographische Angaben + zentrale Aussage jedes Materials knapp im Konjunktiv.</li>';
-  html += '<li><strong>2.6 Standpunkt erläutern (12 Punkte):</strong> Eigene Position klar begründen – mit eigenen Erfahrungen, Beispielen und Folgen.</li>';
-  html += '<li><strong>2.1 Redeskript gestalten (10 Punkte):</strong> Starke Hinführung, erkennbare Position, rote Leitthese, Ausblick und Appell.</li>';
-  html += '<li><strong>2.5 Kritische Auseinandersetzung (10 Punkte):</strong> Gegenpositionen aus den Materialien fair aufgreifen, prüfen und entkräften.</li>';
-  html += '</ul>';
-  html += '<a class="btn btn-sm" href="#/ablauf">So läuft die Klausur ab</a>';
-  html += '</div>';
-
-  // Fortschrittsanzeige pro Modul
-  html += '<div class="card">';
-  html += '<h2>Dein Trainingsfortschritt</h2>';
-  html += renderProgressRow("Aufgabe 1 trainiert (Übungssets)", setsA1, PRACTICE_SETS.length);
-  html += renderProgressRow("Aufgabe 2 trainiert (Reden geschrieben)", setsA2, PRACTICE_SETS.length);
-  html += renderProgressRow("Kernaussagen-Kurzübungen", kernDone, KERNAUSSAGEN_EXERCISES.length);
-  html += renderProgressRow("Verwendbarkeit & Relevanz (Quiz)", relDone, RELEVANZ_QUIZ.length);
-  html += renderProgressRow("Diagramme ausgewertet", diagDone, DIAGRAMM_TRAINER_DATA.length);
-  html += renderProgressRow("Redewiedergabe (Umformung + Quiz)", rwUmfDone + rwQuizDone, REDEWIEDERGABE_UMFORMUNGEN.length + REDEWIEDERGABE_QUIZ.length);
-  html += '</div></div>';
-
-  // Schnellübersicht Mein Thema
-  html += '<div class="card">';
-  html += '<h2>Wiederholung deines eigenen Projektthemas</h2>';
-  html += '<p><strong>Schreibfrage:</strong> ' + esc(appState.meinthema.frage) + '</p>';
-  html += '<p><strong>Leitthese:</strong> ' + esc(appState.meinthema.leitthese) + '</p>';
-  html += '<a class="btn btn-sm" href="#/meinthema">Zur Projekt-Karteikarte</a>';
-  html += '</div>';
+  html += '<div><h3 style="margin-top:0;">Das bringt die meisten Punkte</h3><ul class="small">';
+  html += '<li><strong>1.1 Kernaussagen (15 P.)</strong></li><li><strong>2.6 Standpunkt &amp; Erfahrung (12 P.)</strong></li><li><strong>2.1 Redeskript gestalten (10 P.)</strong></li><li><strong>2.5 Kritische Auseinandersetzung (10 P.)</strong></li></ul></div>';
+  html += '<div><h3 style="margin-top:0;">Dein Trainingsfortschritt</h3>';
+  html += renderProgressRow("Übungssets (Aufgabe 1)", setsA1, PRACTICE_SETS.length);
+  html += renderProgressRow("Übungssets (Aufgabe 2)", setsA2, PRACTICE_SETS.length);
+  html += renderProgressRow("Kernaussagen", kernDone, KERNAUSSAGEN_EXERCISES.length);
+  html += renderProgressRow("Relevanz-Quiz", relDone, RELEVANZ_QUIZ.length);
+  html += renderProgressRow("Diagramme", diagDone, DIAGRAMM_TRAINER_DATA.length);
+  html += renderProgressRow("Redewiedergabe", rwUmfDone + rwQuizDone, REDEWIEDERGABE_UMFORMUNGEN.length + REDEWIEDERGABE_QUIZ.length);
+  html += '</div></div></div></details>';
 
   setMain(html);
+  bindAufbauAccordion();
   startCountdown();
 
   // Animierte Tipp-Zeile im Hero
   const phrases = [
-    "Sicher in Aufgabe 1: Kernaussagen & Relevanz",
-    "Überzeugend im Redeskript mit rotem Faden",
-    "Konjunktiv I/II & Zitate fehlerfrei beherrschen",
-    "180 Minuten entspannt und strukturiert meistern"
+    "Schritt für Schritt durch die ganze Klausur",
+    "Aufgabe 1 knapp im Konjunktiv meistern",
+    "Starkes Redeskript mit rotem Faden schreiben",
+    "Mit Quizzen & Lerntricks entspannt vorbereiten"
   ];
   let pIdx = 0, cIdx = phrases[0].length, deleting = true;
   if (window._heroTypeInt) clearInterval(window._heroTypeInt);
@@ -5580,16 +5911,15 @@ function renderDashboard() {
 
   const pomoBtn = document.getElementById("btn-pomodoro");
   if (pomoBtn) {
-    let pomoEnd = null;
-    let pomoInt = null;
     pomoBtn.onclick = function () {
-      if (pomoInt) {
-        clearInterval(pomoInt);
-        pomoInt = null;
+      if (window._pomoInt) {
+        clearInterval(window._pomoInt);
+        window._pomoInt = null;
         pomoBtn.textContent = "25-Min.-Fokus starten";
+        pomoBtn.classList.remove("btn-primary");
         return;
       }
-      pomoEnd = Date.now() + 25 * 60000;
+      const pomoEnd = Date.now() + 25 * 60000;
       pomoBtn.classList.add("btn-primary");
       function tickPomo() {
         const rem = Math.max(0, pomoEnd - Date.now());
@@ -5597,15 +5927,15 @@ function renderDashboard() {
         const s = Math.floor((rem % 60000) / 1000);
         pomoBtn.textContent = "Fokus: " + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0") + " (Stopp)";
         if (rem <= 0) {
-          clearInterval(pomoInt);
-          pomoInt = null;
+          clearInterval(window._pomoInt);
+          window._pomoInt = null;
           pomoBtn.textContent = "Pause verdient! (+25 XP)";
           awardXP(25, window.innerWidth / 2, 220, true);
-          burstParticles(window.innerWidth / 2, 220);
+          launchConfetti(30);
         }
       }
       tickPomo();
-      pomoInt = setInterval(tickPomo, 1000);
+      window._pomoInt = setInterval(tickPomo, 1000);
     };
   }
 }
@@ -5655,7 +5985,8 @@ function renderAblauf() {
     "Kompletter Text wurde 15 Minuten lang auf R, Z, Gr, Sb und Auslassungsfehler Korrektur gelesen"
   ];
 
-  let html = '<h1>So läuft die Klausur ab (Kurz &amp; Klar)</h1>';
+  let html = '<h1>Aufbau der Klausur – Schritt für Schritt</h1>';
+  html += '<p class="muted">Klicke auf jeden Schritt, um ihn nach unten aufzuklappen. Dort steht kurz und klar, was genau an dieser Stelle zählt.</p>';
   html += '<div class="kpi-grid">';
   html += '<div class="kpi"><div class="kpi-val" data-count-to="23" data-count-suffix=" P.">23 P.</div><div class="kpi-lbl">Aufgabe 1: Kernaussagen &amp; Relevanz</div></div>';
   html += '<div class="kpi"><div class="kpi-val" data-count-to="47" data-count-suffix=" P.">47 P.</div><div class="kpi-lbl">Aufgabe 2: Redeskript (Inhalt)</div></div>';
@@ -5663,21 +5994,8 @@ function renderAblauf() {
   html += '<div class="kpi"><div class="kpi-val" data-count-to="100" data-count-suffix=" P.">100 P.</div><div class="kpi-lbl">Gesamt (ab 2,5 % Fehler −1 NP)</div></div>';
   html += '</div>';
 
-  html += '<div class="card"><h2>Dein 180-Minuten-Zeitplan auf einen Blick</h2>';
-  html += '<div class="timeline-strip">';
-  html += '<div class="tl-node"><div class="tl-min">10 Min.</div><div class="tl-lbl">1. Aufgabe &amp; Situation</div></div>';
-  html += '<div class="tl-node"><div class="tl-min">35 Min.</div><div class="tl-lbl">2. Materialien markieren</div></div>';
-  html += '<div class="tl-node"><div class="tl-min">30 Min.</div><div class="tl-lbl">3. Aufgabe 1 schreiben</div></div>';
-  html += '<div class="tl-node"><div class="tl-min">15 Min.</div><div class="tl-lbl">4. Leitthese &amp; Plan</div></div>';
-  html += '<div class="tl-node"><div class="tl-min">75 Min.</div><div class="tl-lbl">5. Rede schreiben</div></div>';
-  html += '<div class="tl-node"><div class="tl-min">15 Min.</div><div class="tl-lbl">6. Korrekturlesen!</div></div>';
-  html += '</div>';
-  html += '<div class="btn-row"><a class="btn btn-primary btn-sm" href="#/quiz">Direkt im Blitzquiz testen</a><a class="btn btn-sm" href="#/simulation">Klausur simulieren</a></div>';
-  html += '</div>';
-
-  html += '<details open><summary>Was ist materialgestütztes Schreiben? (Kurz erklärt)</summary><p style="margin-top:8px;">Du bekommst eine echte Schreibsituation und 4–6 Materialien (Texte + Diagramm). In <strong>Aufgabe 1</strong> fasst du sie knapp im Konjunktiv zusammen und bewertest ihre Relevanz. In <strong>Aufgabe 2</strong> schreibst du dein eigenes <strong>Redeskript</strong> mit klarer Position, Materialbezügen und eigenen Erfahrungen.</p></details>';
-  html += '<details><summary>Situationsbeschreibung: 4 Pflicht-Punkte für 2.3 &amp; 2.4 (7 Punkte!)</summary><ul style="margin-top:8px;"><li><strong>Redeanlass:</strong> Warum gerade heute?</li><li><strong>Publikum:</strong> Wer hört zu (Schüler, Lehrkräfte, Eltern)?</li><li><strong>Ort:</strong> Wo sprichst du (z. B. Aula)?</li><li><strong>Rolle:</strong> Wer bist du (z. B. Schülervertretung)?</li></ul></details>';
-  html += '<details><summary>Leitthese &amp; Leitmotiv: 3 starke Beispiele</summary><ol style="margin-top:8px;"><li>„KI ist ein starkes Werkzeug im Unterricht, aber kein Ersatz für eigenes Denken und menschliche Verantwortung.“</li><li>„Echte Freiheit beim Kleiderkauf entsteht nicht durch Fünf-Euro-Shirts, sondern durch faire Regeln und bewusste Entscheidungen.“</li><li>„Digitale Bequemlichkeit darf kein Freibrief für soziale Unsicherheit sein – Lieferplattformen brauchen faire Verträge.“</li></ol></details>';
+  html += '<div class="btn-row no-print"><button type="button" class="btn btn-sm" id="btn-aufbau-all">Alle Schritte aufklappen</button><button type="button" class="btn btn-sm" id="btn-aufbau-none">Alle zuklappen</button><a class="btn btn-sm btn-primary" href="#/quiz">Direkt im Quiz testen</a></div>';
+  html += renderAufbauAccordion(true);
 
   html += '<div class="card"><h2>Checkliste „Vor der Abgabe“</h2>';
   checks.forEach(function (c, i) {
@@ -5687,6 +6005,19 @@ function renderAblauf() {
   html += '</div>';
 
   setMain(html);
+  bindAufbauAccordion();
+  document.getElementById("btn-aufbau-all").onclick = function () {
+    document.querySelectorAll("[data-aufbau-item]").forEach(function (it) {
+      it.classList.add("is-open");
+      it.querySelector(".aufbau-trigger").setAttribute("aria-expanded", "true");
+    });
+  };
+  document.getElementById("btn-aufbau-none").onclick = function () {
+    document.querySelectorAll("[data-aufbau-item]").forEach(function (it) {
+      it.classList.remove("is-open");
+      it.querySelector(".aufbau-trigger").setAttribute("aria-expanded", "false");
+    });
+  };
   document.querySelectorAll("[data-ablauf-check]").forEach(function (cb) {
     cb.addEventListener("change", function () {
       appState.ablaufChecks[cb.getAttribute("data-ablauf-check")] = cb.checked;
@@ -7480,12 +7811,18 @@ function updateActiveNav(route) {
   if (nav) nav.classList.remove("open");
   const toggle = document.getElementById("nav-toggle");
   if (toggle) toggle.setAttribute("aria-expanded", "false");
+  const drop = document.getElementById("nav-drop-menu");
+  if (drop) drop.classList.remove("open");
+  const dropBtn = document.getElementById("nav-drop-btn");
+  if (dropBtn) dropBtn.setAttribute("aria-expanded", "false");
 }
 
 function router() {
   if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
   if (simInterval) { clearInterval(simInterval); simInterval = null; }
   if (speedTimerInt) { clearInterval(speedTimerInt); speedTimerInt = null; }
+  if (window._heroTypeInt) { clearInterval(window._heroTypeInt); window._heroTypeInt = null; }
+  if (window._pomoInt) { clearInterval(window._pomoInt); window._pomoInt = null; }
 
   const hash = window.location.hash || "#/start";
   updateActiveNav(hash);
@@ -7524,6 +7861,21 @@ document.addEventListener("DOMContentLoaded", function () {
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
   }
+  const dropBtn = document.getElementById("nav-drop-btn");
+  const dropMenu = document.getElementById("nav-drop-menu");
+  if (dropBtn && dropMenu) {
+    dropBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const open = dropMenu.classList.toggle("open");
+      dropBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".nav-dropdown")) {
+        dropMenu.classList.remove("open");
+        dropBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
   const backdrop = document.getElementById("custom-modal");
   if (backdrop) {
     backdrop.addEventListener("click", function (e) {
@@ -7531,7 +7883,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeModal();
+    if (e.key === "Escape") {
+      closeModal();
+      if (dropMenu) dropMenu.classList.remove("open");
+      if (dropBtn) dropBtn.setAttribute("aria-expanded", "false");
+    }
   });
 
   document.addEventListener("click", function (e) {
