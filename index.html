@@ -1172,6 +1172,148 @@ summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; al
 }
 :root[data-motion="off"] .bg-scene { display: none; }
 
+/* ================= GAMIFICATION, XP & QUIZ-ARENA ================= */
+@keyframes xpFloatUp {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.8); }
+  20% { opacity: 1; transform: translate(-50%, -8px) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, -48px) scale(0.95); }
+}
+
+.xp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  min-height: 38px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-2);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease-spring);
+}
+.xp-pill.bump { animation: popSuccess 0.42s var(--ease-spring); }
+
+.xp-float {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2700;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--success);
+  background: var(--surface-solid);
+  border: 1px solid var(--success);
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  animation: xpFloatUp 0.95s var(--ease-out) forwards;
+}
+
+.arena-banner {
+  background: linear-gradient(125deg, #164e3b, #167a42, #1b5e8a);
+  background-size: 220% 220%;
+  animation: heroGradientShift 10s ease infinite, cardRise 0.45s var(--ease-out) both;
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 12px 28px rgba(22, 122, 66, 0.22);
+}
+.arena-banner h2, .arena-banner p { color: #ffffff; margin: 0; }
+.arena-banner .btn-primary { background: #ffffff; color: #164e3b; }
+
+.trick-card {
+  border-left: 5px solid var(--accent-2);
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.speed-bar-wrap {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+  margin: 10px 0 16px;
+  border: 1px solid var(--border);
+}
+.speed-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #167a42, #f4b459, #b82025);
+  transition: width 0.25s linear;
+}
+
+.sort-step-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 13px 16px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
+}
+.sort-step-btn:hover { transform: translateX(6px); border-color: var(--accent-2); background: var(--surface-alt); }
+.sort-step-btn.done { background: var(--success-bg); border-color: var(--success); color: var(--success); animation: popSuccess 0.35s var(--ease-spring); }
+
+.mat-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.mat-pill {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
+}
+.mat-pill:hover { transform: translateY(-2px); border-color: var(--accent-2); }
+.mat-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+.timeline-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+@media (max-width: 820px) { .timeline-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tl-node {
+  padding: 12px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  text-align: center;
+  transition: transform 0.22s var(--ease-spring), border-color 0.2s ease;
+}
+.tl-node:hover { transform: translateY(-4px); border-color: var(--accent-2); }
+.tl-min { font-size: 1.2rem; font-weight: 800; color: var(--accent); }
+.tl-lbl { font-size: 0.82rem; font-weight: 600; }
+
 /* Print CSS for clean A4 output */
 @media print {
   @page { size: A4; margin: 16mm; }
@@ -1202,6 +1344,7 @@ summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; al
       <a class="brand" href="#/start">Redeskript-Trainer WG252</a>
       <nav class="nav-links" id="nav-links" aria-label="Hauptnavigation">
         <a href="#/start">Start</a>
+        <a href="#/quiz">Quiz-Arena</a>
         <a href="#/ablauf">Ablauf</a>
         <a href="#/sets">Übungssets</a>
         <a href="#/kernaussagen">Kernaussagen</a>
@@ -1216,6 +1359,7 @@ summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; al
         <a href="#/einstellungen">Einstellungen</a>
       </nav>
       <div class="topbar-actions">
+        <span id="xp-pill" class="xp-pill" aria-live="polite">Lv.1 · 0 XP</span>
         <button type="button" class="icon-btn" id="quick-theme-btn" aria-label="Farbmodus umschalten">Dunkel</button>
         <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">Menü</button>
       </div>
@@ -4410,6 +4554,247 @@ const REDEWIEDERGABE_QUIZ = [
     "why": "Wörtliche Zitate stehen in Anführungszeichen und erhalten den direkten Beleg ohne „vgl.“: (M2, Z. 14)."
   }
 ];
+const PSYCH_TRICKS = [
+  {
+    "title": "Active Recall (Aktiv abrufen statt nur lesen)",
+    "short": "Dein Gehirn speichert Wissen 3x stärker, wenn du dich abfragst, statt Texte nur anzustarren.",
+    "action": "Starte direkt ein 60-Sekunden-Blitzquiz oder drehe 5 Karteikarten um!"
+  },
+  {
+    "title": "Chunking (Kleine Häppchen statt Textwand)",
+    "short": "Teile die Klausur in kleine Blöcke: immer nur ein Material (M1) lesen, Kernaussage tippen, weiter.",
+    "action": "Nutze in den Übungssets den Umschalter für Einzelmaterialien (M1 bis M5)."
+  },
+  {
+    "title": "Pomodoro-Prinzip (25 Min. Fokus, 5 Min. Pause)",
+    "short": "Kurze, klare Sprints schlagen stundenlanges Aufschieben – dein Gehirn bleibt frisch.",
+    "action": "Starte oben den 25-Minuten-Fokus-Timer und arbeite ohne Handy."
+  },
+  {
+    "title": "Zeigarnik-Effekt (Einfach 2 Minuten anfangen)",
+    "short": "Der schwerste Teil ist der Start. Sobald du 1 Frage gelöst hast, will dein Gehirn weitermachen.",
+    "action": "Beantworte jetzt einfach nur 3 Richtig-oder-Falsch-Karten."
+  },
+  {
+    "title": "Leitmotiv-Anker (Ein Satz hält die ganze Rede)",
+    "short": "Wenn du deine Leitthese glasklar im Kopf hast, fallen dir Argumente und Schluss viel leichter.",
+    "action": "Übe deine Leitthese in 1 Satz im Rede-Baukasten."
+  },
+  {
+    "title": "Fehler-Freundlichkeit (Aus Fehlern lernt man sofort)",
+    "short": "Eine falsche Quiz-Antwort mit sofortiger Erklärung brennt sich tiefer ein als Raten.",
+    "action": "Nutze bei Karteikarten bewusst den Button „Nochmal üben“."
+  }
+];
+const TRUE_FALSE_CARDS = [
+  {
+    "id": 1,
+    "stmt": "In Aufgabe 1 darf ich schon meine eigene Meinung ausführlich vertreten.",
+    "truth": false,
+    "why": "Falsch! Aufgabe 1 bleibt sachlich, knapp und neutral – deine eigene Position gehört erst in Aufgabe 2."
+  },
+  {
+    "id": 2,
+    "stmt": "Bei indirekter Rede nutze ich zuerst den Konjunktiv I.",
+    "truth": true,
+    "why": "Richtig! Nur wenn Konjunktiv I gleich dem Indikativ ist, weichst du auf Konjunktiv II aus."
+  },
+  {
+    "id": 3,
+    "stmt": "Die Situationsbeschreibung (Anlass, Publikum, Ort) bringt eigene Punkte (2.3 & 2.4).",
+    "truth": true,
+    "why": "Richtig! Zusammen sind das 7 sichere Punkte, wenn du sie gleich am Anfang einbaust."
+  },
+  {
+    "id": 4,
+    "stmt": "Zusatzpunkte (1.4 und 2.7) können die Verstehensleistung auf über 70 Punkte erhöhen.",
+    "truth": false,
+    "why": "Falsch! Die Verstehensleistung ist immer bei maximal 70 Punkten gedeckelt."
+  },
+  {
+    "id": 5,
+    "stmt": "Ab 2,5 % Fehlerquote wird in der Klausur 1 Notenpunkt abgezogen.",
+    "truth": true,
+    "why": "Richtig! Und ab 5,0 % werden 2 Notenpunkte abgezogen – daher 15 Min. Korrekturlesen einplanen."
+  },
+  {
+    "id": 6,
+    "stmt": "Ein Material, das die Gegenposition vertritt, sollte man in der Rede am besten ignorieren.",
+    "truth": false,
+    "why": "Falsch! Gerade das kritische Aufgreifen und Entkräften bringt bis zu 10 Punkte (Kriterium 2.5)."
+  },
+  {
+    "id": 7,
+    "stmt": "Eigene Erfahrungen und alltagsnahe Beispiele gehören ausdrücklich in das Redeskript.",
+    "truth": true,
+    "why": "Richtig! Kriterium 2.6 (12 Punkte!) verlangt genau solche eigenen Erfahrungen, Beispiele und Folgen."
+  },
+  {
+    "id": 8,
+    "stmt": "Ein Tortendiagramm eignet sich am besten für zeitliche Entwicklungen über 10 Jahre.",
+    "truth": false,
+    "why": "Falsch! Zeitliche Entwicklungen zeigt ein Liniendiagramm; Torten zeigen prozentuale Verteilungen (100 %)."
+  },
+  {
+    "id": 9,
+    "stmt": "Bei wörtlichen Zitaten schreibt man (M2, Z. 14) ohne „vgl.“.",
+    "truth": true,
+    "why": "Richtig! „vgl.“ steht nur bei sinngemäßer Wiedergabe, z. B. (vgl. M3, Z. 5–8)."
+  },
+  {
+    "id": 10,
+    "stmt": "Die vier punktstärksten Kriterien sind 1.1, 2.6, 2.1 und 2.5.",
+    "truth": true,
+    "why": "Richtig! Zusammen machen sie 47 von 70 Punkten der Verstehensleistung aus."
+  },
+  {
+    "id": 11,
+    "stmt": "In einem Redeskript braucht man keine Anrede und keine Schlussformel.",
+    "truth": false,
+    "why": "Falsch! Eine Rede richtet sich direkt an ein Publikum – Anrede und Schlussformel sind Pflicht."
+  },
+  {
+    "id": 12,
+    "stmt": "Verbindungen zwischen zwei Materialien (z. B. M1 mit M3 vergleichen) bringen Punkte bei 2.2.",
+    "truth": true,
+    "why": "Richtig! Kriterium 2.2 belohnt ausdrücklich Bezüge ZU und ZWISCHEN den Materialien (8 Punkte)."
+  }
+];
+const SPEECH_ORDER_STEPS = [
+  {
+    "id": 1,
+    "title": "Anrede & Begrüßung",
+    "hint": "Publikum direkt ansprechen"
+  },
+  {
+    "id": 2,
+    "title": "Interesse weckender Einstieg",
+    "hint": "Eine der 12 Einstiegsarten"
+  },
+  {
+    "id": 3,
+    "title": "Situativer Kontext & Anlass",
+    "hint": "Warum heute? Warum hier? (2.4)"
+  },
+  {
+    "id": 4,
+    "title": "Klare Leitthese",
+    "hint": "Roter Faden in einem Satz (2.3)"
+  },
+  {
+    "id": 5,
+    "title": "Argumente + Materialbezüge + eigene Erfahrung",
+    "hint": "M1–M5 verknüpfen (2.2 & 2.6)"
+  },
+  {
+    "id": 6,
+    "title": "Gegenargument & Entkräftung",
+    "hint": "Kritische Auseinandersetzung (2.5)"
+  },
+  {
+    "id": 7,
+    "title": "Schluss, Ausblick, Appell & Dank",
+    "hint": "Einer der 10 Tipps + Schlussformel"
+  }
+];
+const CLOZE_QUIZ = [
+  {
+    "id": 1,
+    "before": "Der Autor betont, dass die neue Regelung sinnvoll ",
+    "after": ".",
+    "options": [
+      "sei",
+      "ist",
+      "war"
+    ],
+    "correct": 0,
+    "tip": "Konjunktiv I von sein (3. Pers. Sg.) = sei."
+  },
+  {
+    "id": 2,
+    "before": "Während M1 die Risiken hervorhebt, ",
+    "after": " das Diagramm in M3 einen klaren Trend.",
+    "options": [
+      "belegt",
+      "meint vielleicht",
+      "ignoriert"
+    ],
+    "correct": 0,
+    "tip": "Sachliches Verb für Diagramm-Verknüpfung (2.2)."
+  },
+  {
+    "id": 3,
+    "before": "Die Studie zeigt, dass viele Jugendliche faire Mode wichtig ",
+    "after": ".",
+    "options": [
+      "fänden",
+      "finden",
+      "fanden"
+    ],
+    "correct": 0,
+    "tip": "3. Pers. Plural: Konjunktiv I = Indikativ -> Konjunktiv II (fänden)."
+  },
+  {
+    "id": 4,
+    "before": "Das Balkendiagramm gibt ",
+    "after": " über die wichtigsten Kaufkriterien.",
+    "options": [
+      "Auskunft",
+      "Befehl",
+      "Meinung"
+    ],
+    "correct": 0,
+    "tip": "Typische Formulierungshilfe für Diagramme (Abschnitt 3.3)."
+  },
+  {
+    "id": 5,
+    "before": "Da der Text von einem Branchenverband stammt, ist seine Position nicht ",
+    "after": ".",
+    "options": [
+      "neutral",
+      "aktuell",
+      "lesbar"
+    ],
+    "correct": 0,
+    "tip": "Wichtig für die Relevanzbeurteilung (Kriterium 1.3)."
+  },
+  {
+    "id": 6,
+    "before": "Sinngemäße Wiedergabe aus Material 2, Zeilen 8 bis 11: ",
+    "after": "",
+    "options": [
+      "(vgl. M2, Z. 8–11)",
+      "(M2, 8-11)",
+      "(Zitat M2)"
+    ],
+    "correct": 0,
+    "tip": "Sinngemäße Bezüge immer mit „vgl.“ belegen."
+  },
+  {
+    "id": 7,
+    "before": "Die Expertin räumt ein, dass der Umbau Geld ",
+    "after": ".",
+    "options": [
+      "koste",
+      "kostet",
+      "kostete"
+    ],
+    "correct": 0,
+    "tip": "Konjunktiv I von kosten (3. Pers. Sg.) = koste."
+  },
+  {
+    "id": 8,
+    "before": "Zwar klingt das Gegenargument plausibel, ",
+    "after": " greift es zu kurz, weil …",
+    "options": [
+      "dennoch",
+      "deshalb",
+      "außerdem"
+    ],
+    "correct": 0,
+    "tip": "Konzessiver Konnektor für eine elegante Entkräftung (2.5)."
+  }
+];
 
 // Teil 1 der Anwendungslogik: Speicherverwaltung (mit try/catch), Hilfsfunktionen, SVG-Diagramm-Generator, Modal, Routing und Module 1–6
 
@@ -4473,7 +4858,8 @@ function defaultState() {
       schluss: "Appell an Lehrkräfte und Mitschüler",
       notizen: ""
     },
-    ablaufChecks: {}
+    ablaufChecks: {},
+    gamification: { xp: 0, streak: 0, bestSpeed: 0, tfDone: {}, clozeDone: {}, cardAgain: {} }
   };
 }
 
@@ -4490,7 +4876,8 @@ function loadState() {
       baukasten: Object.assign(def.baukasten, parsed.baukasten || {}),
       simulation: Object.assign(def.simulation, parsed.simulation || {}),
       bewertung: Object.assign(def.bewertung, parsed.bewertung || {}),
-      meinthema: Object.assign(def.meinthema, parsed.meinthema || {})
+      meinthema: Object.assign(def.meinthema, parsed.meinthema || {}),
+      gamification: Object.assign(def.gamification, parsed.gamification || {})
     });
   } catch (e) {
     storageAvailable = false;
@@ -4529,6 +4916,56 @@ function applyAppearance() {
   root.setAttribute("data-theme", appState.settings.theme || "system");
   root.setAttribute("data-font", appState.settings.fontSize || "normal");
   root.setAttribute("data-motion", appState.settings.motion || "full");
+}
+
+function getLevelInfo(xp) {
+  const levels = [
+    { min: 0, lvl: 1, title: "Einsteiger" },
+    { min: 100, lvl: 2, title: "Text-Detektiv" },
+    { min: 250, lvl: 3, title: "Argument-Profi" },
+    { min: 450, lvl: 4, title: "Redner-Talent" },
+    { min: 700, lvl: 5, title: "Klausur-Meister" }
+  ];
+  let cur = levels[0];
+  levels.forEach(function (l) { if (xp >= l.min) cur = l; });
+  return cur;
+}
+
+function updateXpPill(bump) {
+  const pill = document.getElementById("xp-pill");
+  if (!pill) return;
+  const g = appState.gamification || { xp: 0, streak: 0 };
+  const lv = getLevelInfo(g.xp || 0);
+  pill.textContent = "Lv." + lv.lvl + " · " + (g.xp || 0) + " XP" + (g.streak > 1 ? " · " + g.streak + "x Serie" : "");
+  if (bump) {
+    pill.classList.remove("bump");
+    void pill.offsetWidth;
+    pill.classList.add("bump");
+  }
+}
+
+function awardXP(amount, x, y, keepStreak) {
+  if (!appState.gamification) appState.gamification = { xp: 0, streak: 0, bestSpeed: 0, tfDone: {}, clozeDone: {}, cardAgain: {} };
+  appState.gamification.xp = (appState.gamification.xp || 0) + amount;
+  if (keepStreak) appState.gamification.streak = (appState.gamification.streak || 0) + 1;
+  updateXpPill(true);
+  scheduleSave();
+  if ((appState.settings.motion || "full") !== "off") {
+    const f = document.createElement("span");
+    f.className = "xp-float";
+    f.textContent = "+" + amount + " XP";
+    f.style.left = (x || window.innerWidth / 2) + "px";
+    f.style.top = (y || 180) + "px";
+    document.body.appendChild(f);
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 980);
+  }
+}
+
+function resetStreak() {
+  if (appState.gamification) {
+    appState.gamification.streak = 0;
+    updateXpPill(false);
+  }
 }
 
 function burstParticles(x, y) {
@@ -4869,15 +5306,29 @@ function renderDashboard() {
   html += '<p class="muted">Deutsch Grundkurs (Klasse WG252, Berufskolleg Bonn-Duisdorf – Europaschule) · Spannungsverhältnis zwischen Ökonomie und sozialer Verantwortung</p>';
   html += '<div class="banner" id="countdown-box" aria-live="polite"><span class="live-dot" aria-hidden="true"></span>Countdown wird berechnet …</div>';
   html += '<div class="btn-row">';
-  html += '<a class="btn btn-primary" href="#/simulation">Klausur simulieren</a>';
+  html += '<a class="btn btn-primary" href="#/quiz">Quiz-Arena starten</a>';
+  html += '<a class="btn" href="#/simulation">Klausur simulieren</a>';
   html += '<a class="btn" href="#/sets">6 Übungssets</a>';
   html += '<a class="btn" href="#/bewertung">Bewertungsrechner</a>';
   html += '</div></div>';
   html += '<div class="hero-ring-box" aria-label="Gesamtfortschritt ' + overallPct + ' Prozent">';
   html += '<svg class="ring-svg" viewBox="0 0 120 120"><circle class="ring-track" cx="60" cy="60" r="50"/><circle class="ring-progress" cx="60" cy="60" r="50" style="--ring-offset:' + ringOffset + '"/></svg>';
   html += '<div class="ring-label" data-count-to="' + overallPct + '" data-count-suffix="%">' + overallPct + '%</div>';
-  html += '<span class="small" style="color:rgba(255,255,255,0.85);">Gesamtfortschritt</span>';
+  html += '<span class="small" style="color:rgba(255,255,255,0.85);">' + esc(getLevelInfo((appState.gamification && appState.gamification.xp) || 0).title) + '</span>';
   html += '</div></div></div>';
+
+  // Quiz-Arena Highlight-Banner
+  html += '<div class="arena-banner">';
+  html += '<div><h2>Quiz-Arena: Spielerisch lernen statt Textwände</h2><p class="small">60-Sekunden-Blitzquiz, Richtig/Falsch-Karten, Rede-Sortierer &amp; Lückentext-Booster – mit XP &amp; Serien-Bonus.</p></div>';
+  html += '<a class="btn btn-primary" href="#/quiz">Jetzt spielen</a>';
+  html += '</div>';
+
+  // Psychologischer Lerntrick + 25-Min.-Pomodoro
+  const trick = PSYCH_TRICKS[Math.floor(Date.now() / 60000) % PSYCH_TRICKS.length];
+  html += '<div class="card trick-card">';
+  html += '<div style="flex:1;min-width:240px;"><span class="material-badge">Lerntrick</span><strong>' + esc(trick.title) + '</strong><p class="small muted" style="margin:6px 0 0;">' + esc(trick.short) + ' <em>' + esc(trick.action) + '</em></p></div>';
+  html += '<div class="btn-row" style="margin:0;"><button type="button" class="btn btn-sm" id="btn-pomodoro">25-Min.-Fokus starten</button></div>';
+  html += '</div>';
 
   // Animierte Schnellzugriff-Kacheln mit sauberen inline-SVG-Icons
   const quickItems = [
@@ -4935,6 +5386,37 @@ function renderDashboard() {
 
   setMain(html);
   startCountdown();
+
+  const pomoBtn = document.getElementById("btn-pomodoro");
+  if (pomoBtn) {
+    let pomoEnd = null;
+    let pomoInt = null;
+    pomoBtn.onclick = function () {
+      if (pomoInt) {
+        clearInterval(pomoInt);
+        pomoInt = null;
+        pomoBtn.textContent = "25-Min.-Fokus starten";
+        return;
+      }
+      pomoEnd = Date.now() + 25 * 60000;
+      pomoBtn.classList.add("btn-primary");
+      function tickPomo() {
+        const rem = Math.max(0, pomoEnd - Date.now());
+        const m = Math.floor(rem / 60000);
+        const s = Math.floor((rem % 60000) / 1000);
+        pomoBtn.textContent = "Fokus: " + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0") + " (Stopp)";
+        if (rem <= 0) {
+          clearInterval(pomoInt);
+          pomoInt = null;
+          pomoBtn.textContent = "Pause verdient! (+25 XP)";
+          awardXP(25, window.innerWidth / 2, 220, true);
+          burstParticles(window.innerWidth / 2, 220);
+        }
+      }
+      tickPomo();
+      pomoInt = setInterval(tickPomo, 1000);
+    };
+  }
 }
 
 function renderProgressRow(label, done, total) {
@@ -4982,46 +5464,31 @@ function renderAblauf() {
     "Kompletter Text wurde 15 Minuten lang auf R, Z, Gr, Sb und Auslassungsfehler Korrektur gelesen"
   ];
 
-  let html = '<h1>So läuft die Klausur ab</h1>';
-  html += '<div class="card">';
-  html += '<h2>1. Was ist materialgestütztes Schreiben?</h2>';
-  html += '<p>Beim materialgestützten Verfassen argumentierender Texte bekommst du eine realistische Schreibsituation und vier bis sechs verschiedene Materialien (Zeitungsberichte, Studienauszüge, Kommentare, Leserbriefe und mindestens ein Diagramm). Deine Aufgabe ist es, diese Materialien zuerst knapp auszuwerten (Aufgabe 1) und sie danach gezielt in deinen eigenen Zieltext – hier ein <strong>Redeskript</strong> – einzubauen (Aufgabe 2).</p>';
+  let html = '<h1>So läuft die Klausur ab (Kurz &amp; Klar)</h1>';
   html += '<div class="kpi-grid">';
-  html += '<div class="kpi"><div class="kpi-val">23 P.</div><div class="kpi-lbl">Aufgabe 1: Kernaussagen &amp; Relevanz</div></div>';
-  html += '<div class="kpi"><div class="kpi-val">47 P.</div><div class="kpi-lbl">Aufgabe 2: Redeskript (Inhalt)</div></div>';
-  html += '<div class="kpi"><div class="kpi-val">30 P.</div><div class="kpi-lbl">Darstellungsleistung (Sprache &amp; Form)</div></div>';
-  html += '<div class="kpi"><div class="kpi-val">100 P.</div><div class="kpi-lbl">Gesamtsumme (ab 2,5 % Fehler −1 NP)</div></div>';
-  html += '</div></div>';
+  html += '<div class="kpi"><div class="kpi-val" data-count-to="23" data-count-suffix=" P.">23 P.</div><div class="kpi-lbl">Aufgabe 1: Kernaussagen &amp; Relevanz</div></div>';
+  html += '<div class="kpi"><div class="kpi-val" data-count-to="47" data-count-suffix=" P.">47 P.</div><div class="kpi-lbl">Aufgabe 2: Redeskript (Inhalt)</div></div>';
+  html += '<div class="kpi"><div class="kpi-val" data-count-to="30" data-count-suffix=" P.">30 P.</div><div class="kpi-lbl">Darstellung (Sprache &amp; Form)</div></div>';
+  html += '<div class="kpi"><div class="kpi-val" data-count-to="100" data-count-suffix=" P.">100 P.</div><div class="kpi-lbl">Gesamt (ab 2,5 % Fehler −1 NP)</div></div>';
+  html += '</div>';
 
-  html += '<div class="grid-2">';
-  html += '<div class="card"><h2>2. Warum ist die Situationsbeschreibung so wichtig?</h2>';
-  html += '<p>In der Situationsbeschreibung stehen vier feste Vorgaben, die du direkt in deiner Rede aufgreifen musst – dafür gibt es eigene Punkte bei <strong>2.3 (3 Punkte)</strong> und <strong>2.4 (4 Punkte)</strong>:</p>';
-  html += '<ul>';
-  html += '<li><strong>Redeanlass:</strong> Warum findet die Veranstaltung gerade jetzt statt?</li>';
-  html += '<li><strong>Publikum (Adressaten):</strong> Wer sitzt vor dir (z. B. Mitschüler, Lehrkräfte, Eltern, Betriebe)?</li>';
-  html += '<li><strong>Ort:</strong> Wo sprichst du (z. B. Aula des Berufskollegs Bonn-Duisdorf)?</li>';
-  html += '<li><strong>Rolle des Sprechers:</strong> Aus welcher Perspektive redest du (z. B. Schülervertretung, Kursmitglied)?</li>';
-  html += '</ul></div>';
+  html += '<div class="card"><h2>Dein 180-Minuten-Zeitplan auf einen Blick</h2>';
+  html += '<div class="timeline-strip">';
+  html += '<div class="tl-node"><div class="tl-min">10 Min.</div><div class="tl-lbl">1. Aufgabe &amp; Situation</div></div>';
+  html += '<div class="tl-node"><div class="tl-min">35 Min.</div><div class="tl-lbl">2. Materialien markieren</div></div>';
+  html += '<div class="tl-node"><div class="tl-min">30 Min.</div><div class="tl-lbl">3. Aufgabe 1 schreiben</div></div>';
+  html += '<div class="tl-node"><div class="tl-min">15 Min.</div><div class="tl-lbl">4. Leitthese &amp; Plan</div></div>';
+  html += '<div class="tl-node"><div class="tl-min">75 Min.</div><div class="tl-lbl">5. Rede schreiben</div></div>';
+  html += '<div class="tl-node"><div class="tl-min">15 Min.</div><div class="tl-lbl">6. Korrekturlesen!</div></div>';
+  html += '</div>';
+  html += '<div class="btn-row"><a class="btn btn-primary btn-sm" href="#/quiz">Direkt im Blitzquiz testen</a><a class="btn btn-sm" href="#/simulation">Klausur simulieren</a></div>';
+  html += '</div>';
 
-  html += '<div class="card"><h2>3. Was ist eine Leitthese bzw. ein Leitmotiv?</h2>';
-  html += '<p>Deine <strong>Leitthese</strong> ist der zentrale Gedanke deiner Rede in einem einzigen, prägnanten Satz. Sie zieht sich wie ein roter Faden durch alle Argumente und taucht im Schluss noch einmal auf (Leitmotiv). Drei gute Beispiele:</p>';
-  html += '<ol>';
-  html += '<li>„KI ist ein starkes Werkzeug im Unterricht, aber kein Ersatz für eigenes Denken und menschliche Verantwortung.“</li>';
-  html += '<li>„Echte Freiheit beim Kleiderkauf entsteht nicht durch Fünf-Euro-Shirts, sondern durch faire Regeln und bewusste Entscheidungen.“</li>';
-  html += '<li>„Digitale Bequemlichkeit darf kein Freibrief für soziale Unsicherheit sein – Lieferplattformen brauchen faire Verträge.“</li>';
-  html += '</ol></div></div>';
+  html += '<details open><summary>Was ist materialgestütztes Schreiben? (Kurz erklärt)</summary><p style="margin-top:8px;">Du bekommst eine echte Schreibsituation und 4–6 Materialien (Texte + Diagramm). In <strong>Aufgabe 1</strong> fasst du sie knapp im Konjunktiv zusammen und bewertest ihre Relevanz. In <strong>Aufgabe 2</strong> schreibst du dein eigenes <strong>Redeskript</strong> mit klarer Position, Materialbezügen und eigenen Erfahrungen.</p></details>';
+  html += '<details><summary>Situationsbeschreibung: 4 Pflicht-Punkte für 2.3 &amp; 2.4 (7 Punkte!)</summary><ul style="margin-top:8px;"><li><strong>Redeanlass:</strong> Warum gerade heute?</li><li><strong>Publikum:</strong> Wer hört zu (Schüler, Lehrkräfte, Eltern)?</li><li><strong>Ort:</strong> Wo sprichst du (z. B. Aula)?</li><li><strong>Rolle:</strong> Wer bist du (z. B. Schülervertretung)?</li></ul></details>';
+  html += '<details><summary>Leitthese &amp; Leitmotiv: 3 starke Beispiele</summary><ol style="margin-top:8px;"><li>„KI ist ein starkes Werkzeug im Unterricht, aber kein Ersatz für eigenes Denken und menschliche Verantwortung.“</li><li>„Echte Freiheit beim Kleiderkauf entsteht nicht durch Fünf-Euro-Shirts, sondern durch faire Regeln und bewusste Entscheidungen.“</li><li>„Digitale Bequemlichkeit darf kein Freibrief für soziale Unsicherheit sein – Lieferplattformen brauchen faire Verträge.“</li></ol></details>';
 
-  html += '<div class="card"><h2>4. Empfohlene Zeiteinteilung (für 180 Minuten)</h2>';
-  html += '<div class="table-wrap"><table><thead><tr><th>Phase</th><th>Dauer</th><th>Was du genau tust</th></tr></thead><tbody>';
-  html += '<tr><td>1. Einstieg &amp; Orientierung</td><td>10 Min.</td><td>Aufgabenstellung und Situationsbeschreibung genau lesen; Redeanlass, Publikum, Rolle markieren.</td></tr>';
-  html += '<tr><td>2. Materialien auswerten</td><td>35 Min.</td><td>Alle Materialien (M1–M6) lesen, Kernaussagen, Positionen, Zahlen und Widersprüche farbig markieren.</td></tr>';
-  html += '<tr><td>3. Aufgabe 1 schreiben</td><td>30 Min.</td><td>Knappe Kernaussagen im Konjunktiv + begründete Verwendbarkeit und Relevanz (Aktualität, Info, Position).</td></tr>';
-  html += '<tr><td>4. Rede planen</td><td>15 Min.</td><td>Leitthese festlegen, Einstieg (12 Arten) und Schluss (10 Tipps) wählen, 3 Argumente + Gegenargument + eigene Erfahrung skizzieren.</td></tr>';
-  html += '<tr><td>5. Redeskript schreiben</td><td>75 Min.</td><td>Lebendig, adressatengerecht und klar gegliedert ausformulieren; Materialverweise (M2) und Bezüge zwischen Materialien einbauen.</td></tr>';
-  html += '<tr><td>6. Korrekturlesen</td><td>15 Min.</td><td>Wichtig für die Fehlerquote! Rechtschreibung (R), Kommas (Z), Grammatik (Gr), Satzbau (Sb) und Konjunktiv prüfen.</td></tr>';
-  html += '</tbody></table></div></div>';
-
-  html += '<div class="card"><h2>5. Checkliste „Vor der Abgabe“</h2>';
+  html += '<div class="card"><h2>Checkliste „Vor der Abgabe“</h2>';
   checks.forEach(function (c, i) {
     const checked = appState.ablaufChecks[i] ? " checked" : "";
     html += '<label class="check-item"><input type="checkbox" data-ablauf-check="' + i + '"' + checked + '><span>' + esc(c) + '</span></label>';
@@ -5087,10 +5554,16 @@ function renderPracticeSet(setId) {
   html += '<button type="button" class="tab-btn" data-set-tab="sol">Musterlösungen</button>';
   html += '</div>';
 
-  // Tab 1: Materialien
+  // Tab 1: Materialien mit Einzel-Umschalter (Chunking gegen Textwand)
   html += '<div id="tab-mat" class="set-tab-pane">';
-  ps.materials.forEach(function (m) {
-    html += '<article class="material-card reveal-item">';
+  html += '<div class="mat-pill-row no-print" role="group" aria-label="Material filtern">';
+  ps.materials.forEach(function (m, idx) {
+    html += '<button type="button" class="mat-pill' + (idx === 0 ? " active" : "") + '" data-mat-filter="' + m.id + '">' + esc(m.id) + ': ' + esc(m.textsorte.split(" ")[0]) + '</button>';
+  });
+  html += '<button type="button" class="mat-pill" data-mat-filter="ALL">Alle anzeigen</button>';
+  html += '</div>';
+  ps.materials.forEach(function (m, idx) {
+    html += '<article class="material-card" data-mat-card="' + m.id + '" style="' + (idx === 0 ? "" : "display:none;") + '">';
     html += '<div class="material-meta"><span class="material-badge">' + esc(m.id) + '</span><strong>' + esc(m.title) + '</strong><br>';
     html += esc(m.textsorte) + ' · Autor/Quelle: ' + esc(m.author) + ' · Medium: ' + esc(m.medium) + ' · Datum: ' + esc(m.date) + '</div>';
     if (m.type === "chart") {
@@ -5181,6 +5654,18 @@ function renderPracticeSet(setId) {
   setMain(html);
 
   document.getElementById("btn-print-set").onclick = function () { window.print(); };
+
+  document.querySelectorAll("[data-mat-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-mat-filter]").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      const target = btn.getAttribute("data-mat-filter");
+      document.querySelectorAll("[data-mat-card]").forEach(function (card) {
+        const show = target === "ALL" || card.getAttribute("data-mat-card") === target;
+        card.style.display = show ? "block" : "none";
+      });
+    });
+  });
 
   document.getElementById("btn-mark-mode").onclick = function (e) {
     markModeActive = !markModeActive;
@@ -5408,7 +5893,12 @@ function renderRelevanz() {
       if (!appState.relevanz.answered) appState.relevanz.answered = {};
       const chosen = Number(btn.getAttribute("data-rel-opt"));
       appState.relevanz.answered[q.id] = chosen;
-      if (chosen === q.correct) burstParticles(ev.clientX || window.innerWidth / 2, ev.clientY || 220);
+      if (chosen === q.correct) {
+        burstParticles(ev.clientX || window.innerWidth / 2, ev.clientY || 220);
+        awardXP(15, ev.clientX, ev.clientY, true);
+      } else {
+        resetStreak();
+      }
       scheduleSave();
       renderRelevanz();
     });
@@ -5607,7 +6097,7 @@ function renderRhetorik() {
     html += '<p style="margin-top:8px;"><strong>Erklärung:</strong> ' + esc(item.desc) + '</p>';
     html += '<p><strong>Beispiel:</strong> „' + esc(item.example) + '“</p>';
     html += '</div></div></div>';
-    html += '<div class="btn-row"><button type="button" class="btn" id="card-prev">Vorherige Karte</button><button type="button" class="btn btn-primary" id="card-flip">Umdrehen</button><button type="button" class="btn" id="card-next">Nächste Karte</button></div>';
+    html += '<div class="btn-row"><button type="button" class="btn" id="card-prev">Vorherige</button><button type="button" class="btn btn-primary" id="card-flip">Umdrehen</button><button type="button" class="btn" id="card-again">Nochmal üben</button><button type="button" class="btn" id="card-sure" style="border-color:var(--success);color:var(--success);">Wusste ich (+10 XP)</button><button type="button" class="btn" id="card-next">Nächste</button></div>';
     html += '</div>';
   } else if (rhetMode === "erkennen") {
     const item = RHETORIK_ERKENNEN[erkIdx];
@@ -5676,6 +6166,19 @@ function renderRhetorik() {
     const len = (cardPool === "einstieg" ? EINSTIEGE : SCHLUESSE).length;
     document.getElementById("card-prev").onclick = function () { cardIdx = (cardIdx - 1 + len) % len; cardFlipped = false; renderRhetorik(); };
     document.getElementById("card-next").onclick = function () { cardIdx = (cardIdx + 1) % len; cardFlipped = false; renderRhetorik(); };
+    document.getElementById("card-sure").onclick = function (ev) {
+      awardXP(10, ev.clientX, ev.clientY, true);
+      burstParticles(ev.clientX || window.innerWidth / 2, ev.clientY || 260);
+      cardIdx = (cardIdx + 1) % len;
+      cardFlipped = false;
+      renderRhetorik();
+    };
+    document.getElementById("card-again").onclick = function () {
+      resetStreak();
+      cardIdx = (cardIdx + 1) % len;
+      cardFlipped = false;
+      renderRhetorik();
+    };
   } else if (rhetMode === "erkennen") {
     document.getElementById("erk-check").onclick = function () {
       const val = document.getElementById("erk-select").value;
@@ -5898,9 +6401,12 @@ function renderRedewiedergabe() {
       rwLastCheck = { id: u.id, ok: ok, input: raw };
       if (ok) {
         burstParticles(ev.clientX || window.innerWidth / 2, ev.clientY || 240);
+        awardXP(20, ev.clientX, ev.clientY, true);
         if (!appState.redewiedergabe.umformDone) appState.redewiedergabe.umformDone = {};
         appState.redewiedergabe.umformDone[u.id] = true;
         scheduleSave();
+      } else {
+        resetStreak();
       }
       renderRedewiedergabe();
     };
@@ -5916,7 +6422,12 @@ function renderRedewiedergabe() {
         if (!appState.redewiedergabe.quizDone) appState.redewiedergabe.quizDone = {};
         const chosen = Number(btn.getAttribute("data-rwq-opt"));
         appState.redewiedergabe.quizDone[REDEWIEDERGABE_QUIZ[rwQuizIdx].id] = chosen;
-        if (chosen === REDEWIEDERGABE_QUIZ[rwQuizIdx].correct) burstParticles(ev.clientX || window.innerWidth / 2, ev.clientY || 240);
+        if (chosen === REDEWIEDERGABE_QUIZ[rwQuizIdx].correct) {
+          burstParticles(ev.clientX || window.innerWidth / 2, ev.clientY || 240);
+          awardXP(15, ev.clientX, ev.clientY, true);
+        } else {
+          resetStreak();
+        }
         scheduleSave();
         renderRedewiedergabe();
       };
@@ -6372,6 +6883,7 @@ function renderEinstellungen() {
       appState = defaultState();
       try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       applyAppearance();
+  updateXpPill(false);
       renderEinstellungen();
       showModal("Daten gelöscht", "Alle gespeicherten Eingaben wurden zurückgesetzt.", null, null);
     });
@@ -6423,6 +6935,212 @@ function exportAllTexts() {
   a.click();
   document.body.removeChild(a);
   setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+
+// ==================== QUIZ-ARENA (4 INTERAKTIVE MINI-GAMES) ====================
+let quizArenaTab = "speed";
+let speedTimerInt = null;
+let speedState = { running: false, score: 0, combo: 0, endAt: 0, q: null, feedback: "" };
+let tfIdx = 0;
+let clozeIdx = 0;
+let sortPool = [];
+let sortPicked = [];
+
+function buildMixedQuestion() {
+  const pool = [];
+  RELEVANZ_QUIZ.forEach(function (r) { pool.push({ tag: "Relevanz", q: r.material + " — " + r.question, options: r.options, correct: r.correct }); });
+  REDEWIEDERGABE_QUIZ.forEach(function (r) { pool.push({ tag: "Konjunktiv", q: r.q, options: r.options, correct: r.correct }); });
+  DIAGRAMM_QUIZ.forEach(function (d) { pool.push({ tag: "Diagramme", q: d.q, options: d.options, correct: d.correct }); });
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function resetSortGame() {
+  sortPicked = [];
+  sortPool = SPEECH_ORDER_STEPS.slice().sort(function () { return Math.random() - 0.5; });
+}
+
+function renderQuizArena() {
+  if (speedTimerInt) { clearInterval(speedTimerInt); speedTimerInt = null; }
+  const g = appState.gamification || { xp: 0, streak: 0, bestSpeed: 0, tfDone: {}, clozeDone: {} };
+  let html = '<h1>Quiz-Arena: Spielerisch trainieren</h1>';
+  html += '<p class="muted">Kurze, aktive Quiz-Runden ohne Textwände – mit XP, Serien-Bonus und sofortigem Feedback.</p>';
+
+  html += '<div class="tabs">';
+  html += '<button type="button" class="tab-btn' + (quizArenaTab === "speed" ? " active" : "") + '" data-qa="speed">60-Sek.-Blitzquiz</button>';
+  html += '<button type="button" class="tab-btn' + (quizArenaTab === "tf" ? " active" : "") + '" data-qa="tf">Richtig oder Falsch? (12)</button>';
+  html += '<button type="button" class="tab-btn' + (quizArenaTab === "sort" ? " active" : "") + '" data-qa="sort">Rede-Sortierer (7 Schritte)</button>';
+  html += '<button type="button" class="tab-btn' + (quizArenaTab === "cloze" ? " active" : "") + '" data-qa="cloze">Lückentext-Booster (8)</button>';
+  html += '</div>';
+
+  if (quizArenaTab === "speed") {
+    html += '<div class="card">';
+    if (!speedState.running) {
+      html += '<h2>60-Sekunden-Blitzquiz</h2>';
+      html += '<p>Wie viele gemischte Klausurfragen (Konjunktiv, Relevanz, Diagramme) schaffst du in 60 Sekunden? Dein Rekord: <strong>' + (g.bestSpeed || 0) + ' Punkte</strong>.</p>';
+      if (speedState.feedback) html += '<div class="banner banner-success">' + esc(speedState.feedback) + '</div>';
+      html += '<button type="button" class="btn btn-primary" id="btn-speed-start">60-Sekunden-Runde starten</button>';
+    } else {
+      const rem = Math.max(0, speedState.endAt - Date.now());
+      const pct = Math.round((rem / 60000) * 100);
+      html += '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>Punkte: ' + speedState.score + ' · Serie: ' + speedState.combo + 'x</strong><strong id="speed-sec">' + Math.ceil(rem / 1000) + 's</strong></div>';
+      html += '<div class="speed-bar-wrap"><div class="speed-bar-fill" id="speed-bar" style="width:' + pct + '%"></div></div>';
+      html += '<span class="material-badge">' + esc(speedState.q.tag) + '</span>';
+      html += '<p style="font-size:1.05rem;margin-top:8px;"><strong>' + esc(speedState.q.q) + '</strong></p>';
+      speedState.q.options.forEach(function (opt, i) {
+        html += '<button type="button" class="quiz-opt" data-sp-opt="' + i + '">' + esc(opt) + '</button>';
+      });
+    }
+    html += '</div>';
+  } else if (quizArenaTab === "tf") {
+    const c = TRUE_FALSE_CARDS[tfIdx];
+    const ans = (g.tfDone || {})[c.id];
+    html += '<div class="card">';
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>Karte ' + (tfIdx + 1) + ' von ' + TRUE_FALSE_CARDS.length + '</strong><div class="btn-row" style="margin:0;"><button type="button" class="btn btn-sm" id="tf-prev">Zurück</button><button type="button" class="btn btn-sm" id="tf-next">Weiter</button></div></div>';
+    html += '<div class="banner" style="font-size:1.12rem;"><strong>' + esc(c.stmt) + '</strong></div>';
+    html += '<div class="grid-2"><button type="button" class="btn btn-primary" id="tf-true">Stimmt (Richtig)</button><button type="button" class="btn btn-danger" id="tf-false">Stimmt nicht (Falsch)</button></div>';
+    if (ans !== undefined) {
+      const ok = ans === c.truth;
+      html += '<div class="banner ' + (ok ? "banner-success" : "banner-error") + '" style="margin-top:14px;">' + esc(c.why) + '</div>';
+    }
+    html += '</div>';
+  } else if (quizArenaTab === "sort") {
+    if (!sortPool.length && !sortPicked.length) resetSortGame();
+    html += '<div class="card">';
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><h2 style="margin:0;">Bringe die 7 Rede-Bausteine in die richtige Reihenfolge!</h2><button type="button" class="btn btn-sm" id="sort-reset">Neu mischen</button></div>';
+    html += '<p class="small muted">Klicke immer den Baustein an, der als Nächstes in einer perfekten Rede kommt (' + sortPicked.length + ' / ' + SPEECH_ORDER_STEPS.length + ').</p>';
+    sortPicked.forEach(function (s, i) {
+      html += '<div class="sort-step-btn done"><span>' + (i + 1) + '. ' + esc(s.title) + '</span><span class="small">' + esc(s.hint) + '</span></div>';
+    });
+    if (sortPicked.length === SPEECH_ORDER_STEPS.length) {
+      html += '<div class="banner banner-success"><strong>Perfekt sortiert!</strong> Genau so baust du dein Redeskript in der Klausur auf.</div>';
+    } else {
+      sortPool.forEach(function (s) {
+        html += '<button type="button" class="sort-step-btn" data-sort-id="' + s.id + '"><span>' + esc(s.title) + '</span><span class="small muted">' + esc(s.hint) + '</span></button>';
+      });
+    }
+    html += '</div>';
+  } else {
+    const cl = CLOZE_QUIZ[clozeIdx];
+    const ans = (g.clozeDone || {})[cl.id];
+    html += '<div class="card">';
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>Lückentext ' + (clozeIdx + 1) + ' von ' + CLOZE_QUIZ.length + '</strong><div class="btn-row" style="margin:0;"><button type="button" class="btn btn-sm" id="cl-prev">Zurück</button><button type="button" class="btn btn-sm" id="cl-next">Weiter</button></div></div>';
+    html += '<p style="font-size:1.15rem;margin:16px 0;">' + esc(cl.before) + '<strong style="color:var(--accent-2);border-bottom:2px solid var(--accent-2);padding:0 8px;">' + (ans !== undefined ? esc(cl.options[cl.correct]) : "_____") + '</strong>' + esc(cl.after) + '</p>';
+    html += '<div class="btn-row">';
+    cl.options.forEach(function (opt, i) {
+      let cls = "btn";
+      if (ans !== undefined && i === cl.correct) cls = "btn btn-primary";
+      html += '<button type="button" class="' + cls + '" data-cl-opt="' + i + '">' + esc(opt) + '</button>';
+    });
+    html += '</div>';
+    if (ans !== undefined) {
+      html += '<div class="banner ' + (ans === cl.correct ? "banner-success" : "banner-error") + '">' + (ans === cl.correct ? "<strong>Richtig!</strong> " : "<strong>Nicht ganz.</strong> ") + esc(cl.tip) + '</div>';
+    }
+    html += '</div>';
+  }
+
+  setMain(html);
+
+  document.querySelectorAll("[data-qa]").forEach(function (b) {
+    b.onclick = function () { quizArenaTab = b.getAttribute("data-qa"); speedState.running = false; renderQuizArena(); };
+  });
+
+  if (quizArenaTab === "speed") {
+    const stBtn = document.getElementById("btn-speed-start");
+    if (stBtn) {
+      stBtn.onclick = function () {
+        speedState = { running: true, score: 0, combo: 0, endAt: Date.now() + 60000, q: buildMixedQuestion(), feedback: "" };
+        renderQuizArena();
+      };
+    } else if (speedState.running) {
+      document.querySelectorAll("[data-sp-opt]").forEach(function (btn) {
+        btn.onclick = function (ev) {
+          const i = Number(btn.getAttribute("data-sp-opt"));
+          if (i === speedState.q.correct) {
+            speedState.combo += 1;
+            const pts = 10 + Math.min(20, speedState.combo * 2);
+            speedState.score += pts;
+            awardXP(10, ev.clientX, ev.clientY, true);
+            burstParticles(ev.clientX || window.innerWidth / 2, ev.clientY || 220);
+          } else {
+            speedState.combo = 0;
+            resetStreak();
+          }
+          speedState.q = buildMixedQuestion();
+          renderQuizArena();
+        };
+      });
+      speedTimerInt = setInterval(function () {
+        const rem = Math.max(0, speedState.endAt - Date.now());
+        const sEl = document.getElementById("speed-sec");
+        const bEl = document.getElementById("speed-bar");
+        if (sEl) sEl.textContent = Math.ceil(rem / 1000) + "s";
+        if (bEl) bEl.style.width = Math.round((rem / 60000) * 100) + "%";
+        if (rem <= 0) {
+          clearInterval(speedTimerInt);
+          speedTimerInt = null;
+          speedState.running = false;
+          if (!appState.gamification) appState.gamification = { xp: 0, streak: 0, bestSpeed: 0, tfDone: {}, clozeDone: {} };
+          if (speedState.score > (appState.gamification.bestSpeed || 0)) {
+            appState.gamification.bestSpeed = speedState.score;
+            speedState.feedback = "Neuer Rekord: " + speedState.score + " Punkte!";
+          } else {
+            speedState.feedback = "Runde beendet: " + speedState.score + " Punkte erreicht!";
+          }
+          persistNow(false);
+          renderQuizArena();
+        }
+      }, 250);
+    }
+  } else if (quizArenaTab === "tf") {
+    const c = TRUE_FALSE_CARDS[tfIdx];
+    function answerTF(val, ev) {
+      if (!appState.gamification.tfDone) appState.gamification.tfDone = {};
+      appState.gamification.tfDone[c.id] = val;
+      if (val === c.truth) { awardXP(10, ev.clientX, ev.clientY, true); burstParticles(ev.clientX || window.innerWidth / 2, ev.clientY || 240); }
+      else resetStreak();
+      scheduleSave();
+      renderQuizArena();
+    }
+    document.getElementById("tf-true").onclick = function (ev) { answerTF(true, ev); };
+    document.getElementById("tf-false").onclick = function (ev) { answerTF(false, ev); };
+    document.getElementById("tf-prev").onclick = function () { tfIdx = (tfIdx - 1 + TRUE_FALSE_CARDS.length) % TRUE_FALSE_CARDS.length; renderQuizArena(); };
+    document.getElementById("tf-next").onclick = function () { tfIdx = (tfIdx + 1) % TRUE_FALSE_CARDS.length; renderQuizArena(); };
+  } else if (quizArenaTab === "sort") {
+    document.getElementById("sort-reset").onclick = function () { resetSortGame(); renderQuizArena(); };
+    document.querySelectorAll("[data-sort-id]").forEach(function (btn) {
+      btn.onclick = function (ev) {
+        const id = Number(btn.getAttribute("data-sort-id"));
+        const expected = sortPicked.length + 1;
+        if (id === expected) {
+          const item = sortPool.find(function (x) { return x.id === id; });
+          sortPicked.push(item);
+          sortPool = sortPool.filter(function (x) { return x.id !== id; });
+          awardXP(10, ev.clientX, ev.clientY, true);
+          if (sortPicked.length === SPEECH_ORDER_STEPS.length) burstParticles(ev.clientX || window.innerWidth / 2, ev.clientY || 260);
+          renderQuizArena();
+        } else {
+          resetStreak();
+          btn.style.animation = "shakeWrong 0.36s ease";
+          setTimeout(function () { btn.style.animation = ""; }, 380);
+        }
+      };
+    });
+  } else {
+    const cl = CLOZE_QUIZ[clozeIdx];
+    document.querySelectorAll("[data-cl-opt]").forEach(function (btn) {
+      btn.onclick = function (ev) {
+        const chosen = Number(btn.getAttribute("data-cl-opt"));
+        if (!appState.gamification.clozeDone) appState.gamification.clozeDone = {};
+        appState.gamification.clozeDone[cl.id] = chosen;
+        if (chosen === cl.correct) { awardXP(10, ev.clientX, ev.clientY, true); burstParticles(ev.clientX || window.innerWidth / 2, ev.clientY || 240); }
+        else resetStreak();
+        scheduleSave();
+        renderQuizArena();
+      };
+    });
+    document.getElementById("cl-prev").onclick = function () { clozeIdx = (clozeIdx - 1 + CLOZE_QUIZ.length) % CLOZE_QUIZ.length; renderQuizArena(); };
+    document.getElementById("cl-next").onclick = function () { clozeIdx = (clozeIdx + 1) % CLOZE_QUIZ.length; renderQuizArena(); };
+  }
 }
 
 // ==================== ROUTER & INIT ====================
@@ -6501,11 +7219,13 @@ function updateActiveNav(route) {
 function router() {
   if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
   if (simInterval) { clearInterval(simInterval); simInterval = null; }
+  if (speedTimerInt) { clearInterval(speedTimerInt); speedTimerInt = null; }
 
   const hash = window.location.hash || "#/start";
   updateActiveNav(hash);
 
   if (hash === "#/start" || hash === "#" || hash === "") renderDashboard();
+  else if (hash === "#/quiz") renderQuizArena();
   else if (hash === "#/ablauf") renderAblauf();
   else if (hash === "#/sets") renderSetList();
   else if (hash.indexOf("#/set/") === 0) renderPracticeSet(hash.replace("#/set/", ""));
@@ -6524,6 +7244,7 @@ function router() {
 
 document.addEventListener("DOMContentLoaded", function () {
   applyAppearance();
+  updateXpPill(false);
   if (!storageAvailable) {
     const warn = document.getElementById("storage-warning");
     if (warn) warn.style.display = "block";
@@ -6593,6 +7314,7 @@ document.addEventListener("DOMContentLoaded", function () {
     quickTheme.addEventListener("click", function () {
       appState.settings.theme = appState.settings.theme === "dark" ? "light" : "dark";
       applyAppearance();
+  updateXpPill(false);
       persistNow(false);
       syncThemeBtn();
     });
