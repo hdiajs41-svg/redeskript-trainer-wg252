@@ -220,46 +220,10 @@ body {
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
-  transition: background-color 0.35s ease, color 0.35s ease;
-}
-
-/* Schwebender animierter Hintergrund */
-.bg-scene {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  overflow: hidden;
-}
-.bg-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.32;
-}
-.bg-blob-1 {
-  width: 420px;
-  height: 420px;
-  top: 50px;
-  left: -90px;
-  background: radial-gradient(circle, var(--accent-3), transparent 70%);
-  animation: orbDriftA 14s ease-in-out infinite;
-}
-.bg-blob-2 {
-  width: 480px;
-  height: 480px;
-  bottom: -110px;
-  right: -100px;
-  background: radial-gradient(circle, var(--accent-2), transparent 70%);
-  animation: orbDriftB 17s ease-in-out infinite;
-}
-.bg-blob-3 {
-  width: 300px;
-  height: 300px;
-  top: 42%;
-  right: 10%;
-  background: radial-gradient(circle, var(--accent-soft), transparent 70%);
-  animation: orbDriftA 12s ease-in-out infinite reverse;
+  background-image:
+    radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--accent-3) 12%, transparent), transparent 42%),
+    radial-gradient(circle at 88% 85%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 45%);
+  background-attachment: scroll;
 }
 
 a { color: var(--accent); text-decoration: none; transition: color 0.2s ease; }
@@ -292,16 +256,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   transition: width 0.08s linear;
 }
 
-/* Navigation */
+/* Navigation (ohne laggy backdrop-filter) */
 .topbar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   min-height: var(--nav-height);
-  background: color-mix(in srgb, var(--surface-solid) 86%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--surface-solid);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow);
   z-index: 1000;
@@ -435,19 +397,18 @@ p { margin: 0 0 12px; }
 .muted { color: var(--text-muted); }
 .small { font-size: 0.9rem; }
 
-/* Animierter Dashboard-Hero mit SVG-Fortschrittsring */
+/* Dashboard-Hero (GPU-freundlich, kein ständiger Paint-Loop) */
 .hero-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(125deg, #112545, #1b3a66, #285eb3, #193e75, #112545);
-  background-size: 300% 300%;
-  animation: heroGradientShift 9s ease infinite, cardRise 0.55s var(--ease-out) both;
+  background: linear-gradient(135deg, #13284a 0%, #1d437a 55%, #275ea8 100%);
+  animation: cardRise 0.45s var(--ease-out) both;
   color: #ffffff;
   border: none;
   border-radius: 18px;
-  padding: 30px 28px;
-  margin-bottom: 22px;
-  box-shadow: 0 18px 42px rgba(17, 37, 69, 0.28);
+  padding: 28px 26px;
+  margin-bottom: 20px;
+  box-shadow: 0 14px 32px rgba(17, 37, 69, 0.22);
 }
 .hero-grid {
   position: relative;
@@ -464,9 +425,8 @@ p { margin: 0 0 12px; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 16px;
   padding: 16px 20px;
   min-width: 168px;
@@ -492,10 +452,9 @@ p { margin: 0 0 12px; }
 .hero-card h1, .hero-card p { color: #ffffff; }
 .hero-card .muted { color: rgba(255, 255, 255, 0.85); }
 .hero-card .banner {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.15);
   border-left-color: #9ec5ff;
   color: #ffffff;
-  backdrop-filter: blur(8px);
 }
 .hero-card .banner a { color: #dcebff; text-decoration: underline; }
 .hero-card .btn {
@@ -1333,8 +1292,7 @@ summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; al
 
 .arena-banner {
   background: linear-gradient(125deg, #134a39, #177d44, #1c6294);
-  background-size: 240% 240%;
-  animation: heroGradientShift 8s ease infinite, cardRise 0.45s var(--ease-out) both, glowPulse 4.5s ease-in-out infinite;
+  animation: cardRise 0.42s var(--ease-out) both;
   color: #ffffff;
   border-radius: 16px;
   padding: 20px 24px;
@@ -1344,6 +1302,7 @@ summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; al
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+  box-shadow: 0 10px 24px rgba(22, 122, 66, 0.2);
 }
 .arena-banner h2, .arena-banner p { color: #ffffff; margin: 0; }
 .arena-banner .btn-primary { background: #ffffff; color: #134a39; }
@@ -1510,6 +1469,62 @@ summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; al
 @media (max-width: 640px) {
   .aufbau-body { padding: 10px 16px 16px; }
 }
+/* Anschauliche visuelle Klausur-Landkarte & Farb-Codierung */
+.roadmap-visual {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+@media (max-width: 820px) { .roadmap-visual { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rm-block {
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface-solid);
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+}
+.rm-block:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.rm-block.ph-prep { border-top-color: #3b6ea5; }
+.rm-block.ph-a1 { border-top-color: #0e7c7b; }
+.rm-block.ph-a2 { border-top-color: #1d3b66; }
+.rm-block.ph-end { border-top-color: #167a42; }
+.rm-time { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.rm-title { font-weight: 800; font-size: 0.96rem; margin: 3px 0; display: block; }
+.rm-pts { font-size: 0.84rem; color: var(--accent); font-weight: 700; }
+
+.aufbau-item.ph-prep { border-left: 4px solid #3b6ea5; }
+.aufbau-item.ph-a1 { border-left: 4px solid #0e7c7b; }
+.aufbau-item.ph-a2 { border-left: 4px solid #1d3b66; }
+.aufbau-item.ph-end { border-left: 4px solid #167a42; }
+
+.aufbau-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+@media (max-width: 680px) { .aufbau-compare { grid-template-columns: 1fr; } }
+.aufbau-good {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--success-bg);
+  border-left: 4px solid var(--success);
+  font-size: 0.9rem;
+}
+.aufbau-avoid {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--error-bg);
+  border-left: 4px solid var(--error);
+  font-size: 0.9rem;
+}
+
 .aufbau-example {
   padding: 10px 14px;
   border-radius: 10px;
@@ -1625,12 +1640,6 @@ summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; al
   </style>
 </head>
 <body>
-  <canvas id="fx-canvas" class="no-print" aria-hidden="true"></canvas>
-  <div class="bg-scene no-print" aria-hidden="true">
-    <div class="bg-blob bg-blob-1"></div>
-    <div class="bg-blob bg-blob-2"></div>
-    <div class="bg-blob bg-blob-3"></div>
-  </div>
   <div id="scroll-progress" class="scroll-progress no-print" aria-hidden="true"></div>
   <a class="skip-link" href="#app-main">Zum Hauptinhalt springen</a>
   <header class="topbar no-print">
@@ -5107,6 +5116,8 @@ const KLAUSUR_AUFBAU = [
       "Überlege dir schon grob, welche Position du am Ende vertreten möchtest."
     ],
     "example": "Beispiel-Check: Rolle = Schülervertretung · Publikum = Mitschüler, Lehrkräfte, Eltern · Ort = Aula · Anlass = Thementag.",
+    "avoid": "Sofort drauflosschreiben, ohne Publikum oder Anlass zu beachten (kostet direkt 7 Punkte!).",
+    "phaseClass": "ph-prep",
     "points": "Kriterium 2.3 (3 P.) + Kriterium 2.4 (4 P.)",
     "actionLabel": "Im Rede-Baukasten üben",
     "actionHref": "#/baukasten"
@@ -5123,6 +5134,8 @@ const KLAUSUR_AUFBAU = [
       "Werte das Diagramm in 2 Schritten aus: erst Überblick (Art, Thema, Jahr, Quelle), dann Kernaussage."
     ],
     "example": "Formulierungshilfe Diagramm: „Das Balkendiagramm (M3) gibt Auskunft über … Auffällig ist, dass …“",
+    "avoid": "Alle 5 Materialien komplett ohne Notizen hintereinander lesen und danach alles wieder vergessen.",
+    "phaseClass": "ph-prep",
     "points": "Grundlage für 1.1 (15 P.) und 2.2 (8 P.)",
     "actionLabel": "Diagramme üben (8 Grafiken)",
     "actionHref": "#/diagramme"
@@ -5139,6 +5152,8 @@ const KLAUSUR_AUFBAU = [
       "Beurteile Verwendbarkeit (wofür in der Rede?) und Relevanz (Informationsgehalt, Aktualität, Position)."
     ],
     "example": "„In dem Kommentar ‚…‘ von … (Medium, Datum) vertritt der Autor die Auffassung, dass … sei. Das Material ist hoch aktuell und eignet sich als Gegenposition für meine Rede.“",
+    "avoid": "Ganze Sätze aus den Materialien abschreiben oder schon in Aufgabe 1 deine eigene Meinung diskutieren.",
+    "phaseClass": "ph-a1",
     "points": "1.1 Kernaussagen (15 P.) · 1.2 Verwendbarkeit (4 P.) · 1.3 Relevanz (4 P.)",
     "actionLabel": "Kernaussagen & Konjunktiv trainieren",
     "actionHref": "#/kernaussagen"
@@ -5155,6 +5170,8 @@ const KLAUSUR_AUFBAU = [
       "Nenne kurz den aktuellen Anlass und warum das Thema gerade heute hier wichtig ist."
     ],
     "example": "„Liebe Mitschülerinnen und Mitschüler, sehr geehrte Lehrkräfte, würden Sie in ein Flugzeug steigen, dessen Pilot noch nie selbst gesteuert hat? Genau über diese Frage sprechen wir heute auf unserem Thementag …“",
+    "avoid": "Langweiliger Start wie „Heute möchte ich über das Thema X reden“ ohne Anrede und Anlass.",
+    "phaseClass": "ph-a2",
     "points": "Teil von 2.1 Redeskript gestalten (10 P.) & 2.4 Situativer Kontext (4 P.)",
     "actionLabel": "12 Einstiegsarten (3D-Karten)",
     "actionHref": "#/rhetorik"
@@ -5171,6 +5188,8 @@ const KLAUSUR_AUFBAU = [
       "Sie dient als dein Leitmotiv für die gesamte Rede."
     ],
     "example": "„Meine Leitthese ist klar: Künstliche Intelligenz gehört als Werkzeug in unsere Schule, darf aber eigenes Denken und menschliche Verantwortung niemals ersetzen.“",
+    "avoid": "Unklare Sätze wie „Es gibt gute und schlechte Seiten“ – dein Publikum muss sofort wissen, wofür du stehst.",
+    "phaseClass": "ph-a2",
     "points": "2.3 Problemstellung & Leitthese (3 P.) + Kern von 2.1 (10 P.)",
     "actionLabel": "Leitthese im Baukasten bauen",
     "actionHref": "#/baukasten"
@@ -5187,6 +5206,8 @@ const KLAUSUR_AUFBAU = [
       "Baue mindestens eine glaubwürdige eigene Erfahrung (Schule, Praktikum, Alltag) und konkrete Folgen ein."
     ],
     "example": "„Vergleicht man die Studie in M2 mit dem Diagramm in M3, fällt ein deutlicher Widerspruch auf … Auch in meinem eigenen Praktikum habe ich erlebt, dass …“",
+    "avoid": "Nur die Materialien nacherzählen ohne eigene Erfahrung – und Materialverweise wie (M2) vergessen.",
+    "phaseClass": "ph-a2",
     "points": "2.2 Bezüge zu/zwischen Materialien (8 P.) + 2.6 Standpunkt & Erfahrung (12 P.) = 20 Punkte!",
     "actionLabel": "In einem Übungsset testen",
     "actionHref": "#/sets"
@@ -5203,6 +5224,8 @@ const KLAUSUR_AUFBAU = [
       "Entkräfte das Argument oder zeige, warum deine Lösung besser trägt."
     ],
     "example": "„Kritiker wie … (M4) wenden zwar ein, dass … sei. Dieser Einwand ist nachvollziehbar, greift aber zu kurz, denn die Zahlen aus M2 zeigen deutlich, dass …“",
+    "avoid": "Die Gegenposition einfach weglassen oder sie nur beleidigen statt sachlich zu entkräften.",
+    "phaseClass": "ph-a2",
     "points": "2.5 Kritische Auseinandersetzung mit Materialien (10 P., AF III)",
     "actionLabel": "Relevanz & Gegenposition üben",
     "actionHref": "#/relevanz"
@@ -5219,6 +5242,8 @@ const KLAUSUR_AUFBAU = [
       "Beende die Rede mit einer klaren Schlussformel („Vielen Dank für Ihre Aufmerksamkeit!“)."
     ],
     "example": "„Prüfen wir beim nächsten Einkauf nicht nur das Preisschild, sondern auch die Herkunft – und unterstützen wir unsere Schulinitiative! Vielen Dank für Ihre Aufmerksamkeit.“",
+    "avoid": "Abrupt aufhören („Das war meine Rede“) oder ganz am Schluss plötzlich ein völlig neues Argument anfangen.",
+    "phaseClass": "ph-a2",
     "points": "Teil von 2.1 Redeskript gestalten (10 P.) & Darstellung 3.3 (8 P.)",
     "actionLabel": "10 Schlussformen ansehen",
     "actionHref": "#/rhetorik"
@@ -5235,6 +5260,8 @@ const KLAUSUR_AUFBAU = [
       "Merke: Ab 2,5 % Fehlerquote wird 1 Notenpunkt abgezogen, ab 5,0 % sogar 2 Notenpunkte!"
     ],
     "example": "Rechenbeispiel: Bei 600 Wörtern sind 15 Fehler genau 2,50 % (−1 Notenpunkt). 3–4 gefundene Fehler retten deine Note!",
+    "avoid": "Bis zur letzten Sekunde weiterschreiben und den Text ungeprüft abgeben.",
+    "phaseClass": "ph-end",
     "points": "Darstellungsleistung gesamt: 30 Punkte + Schutz vor Notenabzug",
     "actionLabel": "Noten- & Fehlerrechner öffnen",
     "actionHref": "#/bewertung"
@@ -5761,21 +5788,31 @@ function getSetProgress(setId) {
 }
 
 function renderAufbauAccordion(openFirst) {
-  let h = '<div class="aufbau-list" role="region" aria-label="Aufbau der Klausur">';
+  let h = '<div class="roadmap-visual no-print" aria-label="4 Phasen der Klausur">';
+  h += '<button type="button" class="rm-block ph-prep" data-jump-step="1"><span class="rm-time">Phase 1 · 45 Min.</span><span class="rm-title">Lesen &amp; Markieren</span><span class="rm-pts">Schritte 1–2</span></button>';
+  h += '<button type="button" class="rm-block ph-a1" data-jump-step="3"><span class="rm-time">Phase 2 · 30 Min.</span><span class="rm-title">Aufgabe 1</span><span class="rm-pts">23 Punkte · Schritt 3</span></button>';
+  h += '<button type="button" class="rm-block ph-a2" data-jump-step="4"><span class="rm-time">Phase 3 · 90 Min.</span><span class="rm-title">Aufgabe 2: Rede</span><span class="rm-pts">47 Punkte · Schritte 4–8</span></button>';
+  h += '<button type="button" class="rm-block ph-end" data-jump-step="9"><span class="rm-time">Phase 4 · 15 Min.</span><span class="rm-title">Korrekturlesen</span><span class="rm-pts">30 P. Darstellung · Schritt 9</span></button>';
+  h += '</div>';
+
+  h += '<div class="aufbau-list" role="region" aria-label="Aufbau der Klausur">';
   KLAUSUR_AUFBAU.forEach(function (st, idx) {
     const isOpen = openFirst && idx === 0;
-    h += '<div class="aufbau-item' + (isOpen ? " is-open" : "") + '" data-aufbau-item>';
+    h += '<div class="aufbau-item ' + esc(st.phaseClass || "") + (isOpen ? " is-open" : "") + '" data-aufbau-item data-step-num="' + st.step + '">';
     h += '<button type="button" class="aufbau-trigger" aria-expanded="' + (isOpen ? "true" : "false") + '">';
     h += '<span class="aufbau-num">' + st.step + '</span>';
     h += '<span><span class="aufbau-head-title">' + esc(st.phase) + ': ' + esc(st.title) + '</span><span class="aufbau-head-meta">' + esc(st.meta) + '</span></span>';
     h += '<span class="aufbau-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     h += '</button>';
     h += '<div class="aufbau-body-wrap"><div class="aufbau-body-inner"><div class="aufbau-body">';
-    h += '<p style="margin-top:8px;"><strong>Kurz erklärt:</strong> ' + esc(st.summary) + '</p>';
+    h += '<p style="margin-top:8px;"><strong>So geht’s an dieser Stelle:</strong> ' + esc(st.summary) + '</p>';
     h += '<ul style="margin:6px 0 10px;">';
     st.how.forEach(function (pt) { h += '<li>' + esc(pt) + '</li>'; });
     h += '</ul>';
-    h += '<div class="aufbau-example">' + esc(st.example) + '</div>';
+    h += '<div class="aufbau-compare">';
+    h += '<div class="aufbau-good"><strong>So sieht’s gut aus:</strong><br>' + esc(st.example) + '</div>';
+    h += '<div class="aufbau-avoid"><strong>Typischer Fehler (vermeiden):</strong><br>' + esc(st.avoid || "") + '</div>';
+    h += '</div>';
     h += '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;">';
     h += '<span class="small muted"><strong>Punkte:</strong> ' + esc(st.points) + '</span>';
     h += '<a class="btn btn-sm btn-primary" href="' + st.actionHref + '">' + esc(st.actionLabel) + '</a>';
@@ -5792,6 +5829,17 @@ function bindAufbauAccordion() {
       const wasOpen = item.classList.contains("is-open");
       item.classList.toggle("is-open", !wasOpen);
       btn.setAttribute("aria-expanded", !wasOpen ? "true" : "false");
+    });
+  });
+  document.querySelectorAll("[data-jump-step]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const num = btn.getAttribute("data-jump-step");
+      const target = document.querySelector('[data-step-num="' + num + '"]');
+      if (!target) return;
+      target.classList.add("is-open");
+      const tr = target.querySelector(".aufbau-trigger");
+      if (tr) tr.setAttribute("aria-expanded", "true");
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   });
 }
@@ -7408,7 +7456,6 @@ function renderEinstellungen() {
       try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       applyAppearance();
   updateXpPill(false);
-  initCanvasParticles();
       renderEinstellungen();
       showModal("Daten gelöscht", "Alle gespeicherten Eingaben wurden zurückgesetzt.", null, null);
     });
@@ -7695,7 +7742,7 @@ function initViewEffects() {
     const target = Number(el.getAttribute("data-count-to")) || 0;
     const suffix = el.getAttribute("data-count-suffix") || "";
     const start = performance.now();
-    const dur = 750;
+    const dur = 600;
     function tick(now) {
       const p = Math.min(1, (now - start) / dur);
       const eased = 1 - Math.pow(1 - p, 3);
@@ -7704,91 +7751,6 @@ function initViewEffects() {
     }
     requestAnimationFrame(tick);
   });
-
-  // 3. Sanfter 3D-Tilt & Maus-Spotlight auf Karten und Kacheln
-  document.querySelectorAll(".spotlight-card").forEach(function (card) {
-    card.addEventListener("mousemove", function (e) {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      card.style.setProperty("--my", (e.clientY - r.top) + "px");
-      if (card.classList.contains("interactive-card")) {
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = "perspective(900px) rotateX(" + (-y * 6).toFixed(2) + "deg) rotateY(" + (x * 6).toFixed(2) + "deg) translateY(-4px)";
-      }
-    });
-    card.addEventListener("mouseleave", function () {
-      card.style.transform = "";
-    });
-  });
-}
-
-// Interaktiver Canvas-Partikel-Hintergrund (60fps, reagiert sanft auf die Maus)
-function initCanvasParticles() {
-  const canvas = document.getElementById("fx-canvas");
-  if (!canvas || !canvas.getContext) return;
-  const ctx = canvas.getContext("2d");
-  let w = 0, h = 0;
-  const mouse = { x: -999, y: -999 };
-  const pts = [];
-  function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener("resize", resize);
-  window.addEventListener("mousemove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-  for (let i = 0; i < 34; i++) {
-    pts.push({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      r: 2 + Math.random() * 2.5
-    });
-  }
-  function frame() {
-    if ((appState.settings.motion || "full") === "off") {
-      ctx.clearRect(0, 0, w, h);
-      requestAnimationFrame(frame);
-      return;
-    }
-    ctx.clearRect(0, 0, w, h);
-    const dark = document.documentElement.getAttribute("data-theme") === "dark";
-    const col = dark ? "146,189,247" : "45,104,210";
-    for (let i = 0; i < pts.length; i++) {
-      const p = pts[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-      const dxm = p.x - mouse.x, dym = p.y - mouse.y;
-      const dm = Math.sqrt(dxm * dxm + dym * dym);
-      if (dm < 120 && dm > 1) {
-        p.x += (dxm / dm) * 0.8;
-        p.y += (dym / dm) * 0.8;
-      }
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(" + col + ", 0.28)";
-      ctx.fill();
-      for (let j = i + 1; j < pts.length; j++) {
-        const q = pts[j];
-        const dx = p.x - q.x, dy = p.y - q.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 130) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = "rgba(" + col + ", " + (0.14 * (1 - dist / 130)).toFixed(3) + ")";
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
 }
 
 function setMain(html) {
@@ -7848,7 +7810,6 @@ function router() {
 document.addEventListener("DOMContentLoaded", function () {
   applyAppearance();
   updateXpPill(false);
-  initCanvasParticles();
   if (!storageAvailable) {
     const warn = document.getElementById("storage-warning");
     if (warn) warn.style.display = "block";
@@ -7938,7 +7899,6 @@ document.addEventListener("DOMContentLoaded", function () {
       appState.settings.theme = appState.settings.theme === "dark" ? "light" : "dark";
       applyAppearance();
   updateXpPill(false);
-  initCanvasParticles();
       persistNow(false);
       syncThemeBtn();
     });
@@ -7952,12 +7912,18 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  let scrollTicking = false;
   window.addEventListener("scroll", function () {
-    const bar = document.getElementById("scroll-progress");
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
-    if (bar) bar.style.width = pct.toFixed(1) + "%";
-    if (backTop) backTop.classList.toggle("show", window.scrollY > 320);
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function () {
+      const bar = document.getElementById("scroll-progress");
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + "%";
+      if (backTop) backTop.classList.toggle("show", window.scrollY > 320);
+      scrollTicking = false;
+    });
   }, { passive: true });
 
   window.addEventListener("hashchange", router);
